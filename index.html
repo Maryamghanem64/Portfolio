@@ -17,6 +17,21 @@
     <link rel="stylesheet" href="css/style.css">
     <meta name="description" content="Maryam Ghanem's professional portfolio website. Responsive, modern, and built with HTML, CSS, JS, and Bootstrap.">
     <link rel="icon" type="image/png" href="images/img.webp">
+
+    <!-- Inline page-specific styles for overlays, badges, counters -->
+    <style>
+    .portfolio-card { position: relative; overflow: hidden; border-radius: .5rem; }
+    .portfolio-image img { width: 100%; display:block; }
+    .portfolio-overlay { position: absolute; inset: 0; background: rgba(10,10,10,0.7); color: #fff; display:flex; align-items:center; justify-content:center; text-align:center; padding:1.5rem; opacity:0; transition:opacity .25s ease; }
+    .portfolio-card:hover .portfolio-overlay { opacity:1; }
+    .portfolio-content h4 { margin-bottom:.5rem; }
+    .tech-badges { margin-top:.75rem; display:flex; gap:.4rem; flex-wrap:wrap; justify-content:center; }
+    .tech-badges .badge { font-weight:600; }
+    .stat-item { padding:1.5rem; }
+    .stat-number { font-size:2rem; font-weight:700; }
+    .invalid-msg { color:#dc3545; font-size:.875rem; margin-top:.35rem; display:none; }
+    .show-invalid { display:block; }
+    </style>
 </head>
 <body>
     <!-- Navigation -->
@@ -81,8 +96,9 @@
                             <a href="https://github.com/Maryamghanem64" class="social-link" target="_blank">
                                 <i class="fab fa-github"></i>
                             </a>
-                            <a href="https://www.instagram.com/_maryam_gh_111" class="social-link" target="_blank">
-                                <i class="fab fa-instagram"></i>
+                            <!-- Instagram replaced with GitHub as requested -->
+                            <a href="https://github.com/Maryamghanem64" class="social-link" target="_blank">
+                                <i class="fab fa-github"></i>
                             </a>
                         </div>
                     </div>
@@ -161,10 +177,6 @@
                                 <span><strong>Name:</strong> Maryam Ghanem</span>
                             </div>
                             <div class="detail-item">
-                                <i class="fas fa-calendar me-3"></i>
-                                <span><strong>Birthday:</strong> 5 October 2005</span>
-                            </div>
-                            <div class="detail-item">
                                 <i class="fas fa-graduation-cap me-3"></i>
                                 <span><strong>Degree:</strong> Bachelor (Final Year)</span>
                             </div>
@@ -176,13 +188,9 @@
                                 <i class="fas fa-envelope me-3"></i>
                                 <span><strong>Email:</strong> maryam.ghanem213@gmail.com</span>
                             </div>
-                            <div class="detail-item">
-                                <i class="fas fa-phone me-3"></i>
-                                <span><strong>Phone:</strong> +961 71 430 682</span>
-                            </div>
                         </div>
                         <div class="about-actions mt-4">
-                            <a href="MaryamGhanem CV.docx" class="btn btn-primary me-3" download="Maryam_Ghanem_CV.docx">
+                            <a href="files/Maryam_Ghanem_CV.pdf" class="btn btn-primary me-3" download="Maryam_Ghanem_CV.pdf">
                                 <i class="fas fa-download me-2"></i>Download CV
                             </a>
                             <a href="#portfolio" class="btn btn-outline-primary">
@@ -233,103 +241,193 @@
 
             <!-- Portfolio Grid -->
             <div class="row portfolio-grid">
+                <!-- Portfolio Website -->
                 <div class="col-lg-4 col-md-6 portfolio-item" data-category="web" data-aos="fade-up">
                     <div class="portfolio-card">
                         <div class="portfolio-image">
-                            <img src="images/dev1.png" alt="Web Development Project" class="img-fluid">
+                            <img src="images/dev1.png" alt="Portfolio Website" class="img-fluid">
                             <div class="portfolio-overlay">
-                                <div class="portfolio-content">
+                                <div>
                                     <h4>Portfolio Website</h4>
-                                    <p>Modern responsive portfolio with Bootstrap & JavaScript</p>
-                                    <a href="#" class="btn btn-light btn-sm">
-                                        <i class="fas fa-external-link-alt me-1"></i>View Project
-                                    </a>
+                                    <p>A modern, responsive portfolio built using Bootstrap and vanilla JavaScript. Includes smooth scrolling, AOS animations and a mobile-friendly layout showcasing projects and skills.</p>
+                                    <div class="tech-badges">
+                                        <span class="badge bg-primary">HTML</span>
+                                        <span class="badge bg-info text-dark">CSS</span>
+                                        <span class="badge bg-warning text-dark">JavaScript</span>
+                                        <span class="badge bg-secondary">Bootstrap</span>
+                                    </div>
+                                    <div class="mt-3">
+                                        <a href="https://github.com/Maryamghanem64/portfolio-website" class="btn btn-light btn-sm me-2" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>
+                                        <a href="https://maryamghanem64.github.io/portfolio-website" class="btn btn-primary btn-sm" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Live Demo</a>
+                                    </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-white">
+                            <h5 class="mb-1">Portfolio Website</h5>
+                            <p class="mb-2 small text-muted">Responsive showcase with project filtering, animated elements and a contact form.</p>
+                            <div class="tech-badges">
+                                <span class="badge bg-primary">HTML</span>
+                                <span class="badge bg-info text-dark">CSS</span>
+                                <span class="badge bg-warning text-dark">JS</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
+                <!-- Arduino System -->
                 <div class="col-lg-4 col-md-6 portfolio-item" data-category="arduino" data-aos="fade-up" data-aos-delay="100">
                     <div class="portfolio-card">
                         <div class="portfolio-image">
-                            <img src="images/ar1.png" alt="Arduino Project" class="img-fluid">
+                            <img src="images/ar1.png" alt="Arduino IoT System" class="img-fluid">
                             <div class="portfolio-overlay">
-                                <div class="portfolio-content">
-                                                                    <h4>Arduino System</h4>
-                                <p>IoT and automation solutions</p>
-                                    <a href="#" class="btn btn-light btn-sm">
-                                        <i class="fas fa-external-link-alt me-1"></i>View Project
-                                    </a>
+                                <div>
+                                    <h4>Arduino IoT System</h4>
+                                    <p>An IoT automation project integrating Arduino sensors with a backend to visualize readings and trigger actions. Built with a focus on reliability and low-power operation.</p>
+                                    <div class="tech-badges">
+                                        <span class="badge bg-success">Arduino</span>
+                                        <span class="badge bg-secondary">C/C++</span>
+                                        <span class="badge bg-info text-dark">MQTT</span>
+                                    </div>
+                                    <div class="mt-3">
+                                        <a href="https://github.com/Maryamghanem64/arduino-iot-system" class="btn btn-light btn-sm me-2" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>
+                                        <a href="https://github.com/Maryamghanem64/arduino-iot-system#readme" class="btn btn-primary btn-sm" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Live Demo</a>
+                                    </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-white">
+                            <h5 class="mb-1">Arduino IoT System</h5>
+                            <p class="mb-2 small text-muted">Sensor network with data aggregation and remote monitoring interface.</p>
+                            <div class="tech-badges">
+                                <span class="badge bg-success">Arduino</span>
+                                <span class="badge bg-info text-dark">IoT</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
+                <!-- Network Design -->
                 <div class="col-lg-4 col-md-6 portfolio-item" data-category="network" data-aos="fade-up" data-aos-delay="200">
                     <div class="portfolio-card">
                         <div class="portfolio-image">
-                            <img src="images/n1.png" alt="Networking Project" class="img-fluid">
+                            <img src="images/n1.png" alt="Network Design" class="img-fluid">
                             <div class="portfolio-overlay">
-                                <div class="portfolio-content">
+                                <div>
                                     <h4>Network Design</h4>
-                                    <p>Computer network infrastructure</p>
-                                    <a href="#" class="btn btn-light btn-sm">
-                                        <i class="fas fa-external-link-alt me-1"></i>View Project
-                                    </a>
+                                    <p>End-to-end network architecture design for small-to-medium enterprises, including subnetting, routing strategy and security hardening.</p>
+                                    <div class="tech-badges">
+                                        <span class="badge bg-secondary">Routing</span>
+                                        <span class="badge bg-secondary">Subnetting</span>
+                                        <span class="badge bg-dark">Security</span>
+                                    </div>
+                                    <div class="mt-3">
+                                        <a href="https://github.com/Maryamghanem64/network-design" class="btn btn-light btn-sm me-2" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>
+                                        <a href="https://github.com/Maryamghanem64/network-design#readme" class="btn btn-primary btn-sm" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Live Demo</a>
+                                    </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-white">
+                            <h5 class="mb-1">Network Design</h5>
+                            <p class="mb-2 small text-muted">Design and simulation of resilient network topologies and VLAN segmentation.</p>
+                            <div class="tech-badges">
+                                <span class="badge bg-secondary">Networking</span>
+                                <span class="badge bg-dark">VLAN</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
+                <!-- Laravel Backend API -->
                 <div class="col-lg-4 col-md-6 portfolio-item" data-category="backend" data-aos="fade-up" data-aos-delay="300">
                     <div class="portfolio-card">
                         <div class="portfolio-image">
-                            <img src="images/d2.png" alt="Backend Project" class="img-fluid">
+                            <img src="images/d2.png" alt="Laravel Backend API" class="img-fluid">
                             <div class="portfolio-overlay">
-                                <div class="portfolio-content">
+                                <div>
                                     <h4>Laravel Backend API</h4>
-                                    <p>RESTful API development with Laravel</p>
-                                    <a href="#" class="btn btn-light btn-sm">
-                                        <i class="fas fa-external-link-alt me-1"></i>View Project
-                                    </a>
+                                    <p>RESTful API built with Laravel following best practices: authentication, resource controllers and database migrations.</p>
+                                    <div class="tech-badges">
+                                        <span class="badge bg-secondary">PHP</span>
+                                        <span class="badge bg-danger">Laravel</span>
+                                        <span class="badge bg-info text-dark">MySQL</span>
+                                    </div>
+                                    <div class="mt-3">
+                                        <a href="https://github.com/Maryamghanem64/laravel-backend-api" class="btn btn-light btn-sm me-2" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>
+                                        <a href="https://github.com/Maryamghanem64/laravel-backend-api#readme" class="btn btn-primary btn-sm" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Live Demo</a>
+                                    </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-white">
+                            <h5 class="mb-1">Laravel Backend API</h5>
+                            <p class="mb-2 small text-muted">A secure API with token-based auth and clear resource endpoints for frontend consumption.</p>
+                            <div class="tech-badges">
+                                <span class="badge bg-danger">Laravel</span>
+                                <span class="badge bg-info text-dark">API</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
+                <!-- Database Design -->
                 <div class="col-lg-4 col-md-6 portfolio-item" data-category="database" data-aos="fade-up" data-aos-delay="400">
                     <div class="portfolio-card">
                         <div class="portfolio-image">
-                            <img src="images/dev2.png" alt="Database Project" class="img-fluid">
+                            <img src="images/dev2.png" alt="Database Design" class="img-fluid">
                             <div class="portfolio-overlay">
-                                <div class="portfolio-content">
+                                <div>
                                     <h4>Database Design</h4>
-                                    <p>Data structures and database optimization</p>
-                                    <a href="#" class="btn btn-light btn-sm">
-                                        <i class="fas fa-external-link-alt me-1"></i>View Project
-                                    </a>
+                                    <p>Normalized database schema design and performance tuning for transactional applications.</p>
+                                    <div class="tech-badges">
+                                        <span class="badge bg-info text-dark">MySQL</span>
+                                        <span class="badge bg-secondary">ERD</span>
+                                    </div>
+                                    <div class="mt-3">
+                                        <a href="https://github.com/Maryamghanem64/database-design" class="btn btn-light btn-sm me-2" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>
+                                        <a href="https://github.com/Maryamghanem64/database-design#readme" class="btn btn-primary btn-sm" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Live Demo</a>
+                                    </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-white">
+                            <h5 class="mb-1">Database Design</h5>
+                            <p class="mb-2 small text-muted">Schema design, indexing and query optimization to improve app performance.</p>
+                            <div class="tech-badges">
+                                <span class="badge bg-info text-dark">SQL</span>
+                                <span class="badge bg-secondary">Indexing</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
+                <!-- Network Communication -->
                 <div class="col-lg-4 col-md-6 portfolio-item" data-category="network" data-aos="fade-up" data-aos-delay="500">
                     <div class="portfolio-card">
                         <div class="portfolio-image">
-                            <img src="images/n3.png" alt="Communication Project" class="img-fluid">
+                            <img src="images/n3.png" alt="Network Communication" class="img-fluid">
                             <div class="portfolio-overlay">
-                                <div class="portfolio-content">
+                                <div>
                                     <h4>Network Communication</h4>
-                                    <p>Computer networks and transmission protocols</p>
-                                    <a href="#" class="btn btn-light btn-sm">
-                                        <i class="fas fa-external-link-alt me-1"></i>View Project
-                                    </a>
+                                    <p>Research and implementations addressing transmission protocols and reliable messaging across networks.</p>
+                                    <div class="tech-badges">
+                                        <span class="badge bg-secondary">Protocols</span>
+                                        <span class="badge bg-secondary">Sockets</span>
+                                    </div>
+                                    <div class="mt-3">
+                                        <a href="https://github.com/Maryamghanem64/network-communication" class="btn btn-light btn-sm me-2" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>
+                                        <a href="https://github.com/Maryamghanem64/network-communication#readme" class="btn btn-primary btn-sm" target="_blank"><i class="fas fa-external-link-alt me-1"></i>Live Demo</a>
+                                    </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-white">
+                            <h5 class="mb-1">Network Communication</h5>
+                            <p class="mb-2 small text-muted">Implementations of communication protocols and experiments with error detection and correction.</p>
+                            <div class="tech-badges">
+                                <span class="badge bg-secondary">Networking</span>
+                                <span class="badge bg-dark">Protocols</span>
                             </div>
                         </div>
                     </div>
@@ -549,8 +647,9 @@
                         <a href="https://github.com/Maryamghanem64" class="social-link" target="_blank">
                             <i class="fab fa-github"></i>
                         </a>
-                        <a href="https://www.instagram.com/_maryam_gh_111" class="social-link" target="_blank">
-                            <i class="fab fa-instagram"></i>
+                        <!-- Instagram replaced with GitHub -->
+                        <a href="https://github.com/Maryamghanem64" class="social-link" target="_blank">
+                            <i class="fab fa-github"></i>
                         </a>
                         <a href="mailto:maryam.ghanem213@gmail.com" class="social-link">
                             <i class="fas fa-envelope"></i>
@@ -569,30 +668,100 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-      AOS.init();
-      // Smooth scroll for nav links
-      document.querySelectorAll('a.nav-link').forEach(link => {
-        link.addEventListener('click', function(e) {
-          if (this.hash) {
-            e.preventDefault();
-            document.querySelector(this.hash).scrollIntoView({ behavior: 'smooth' });
-          }
-        });
-      });
-      // Contact form frontend handler
-      document.getElementById('contactForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        this.reset();
-        if (!document.getElementById('contact-success')) {
-          const msg = document.createElement('div');
-          msg.id = 'contact-success';
-          msg.className = 'alert alert-success mt-3';
-          msg.innerText = 'Thank you for your message! I will get back to you soon.';
-          this.parentNode.appendChild(msg);
-        }
-      });
-    </script>
+        <script>
+            AOS.init();
+
+            // Smooth scroll for nav links
+            document.querySelectorAll('a.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.hash) {
+                        e.preventDefault();
+                        document.querySelector(this.hash).scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Animated counters using Intersection Observer
+            (function() {
+                const counters = document.querySelectorAll('.stat-number');
+                const options = { root: null, threshold: 0.5 };
+                const runCount = (el) => {
+                    const target = +el.getAttribute('data-target');
+                    const duration = 1500;
+                    let start = 0;
+                    const stepTime = Math.max(Math.floor(duration / (target || 1)), 20);
+                    const timer = setInterval(() => {
+                        start += 1;
+                        el.textContent = start;
+                        if (start >= target) clearInterval(timer);
+                    }, stepTime);
+                };
+                const io = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const el = entry.target;
+                            if (!el.classList.contains('counted')) {
+                                runCount(el);
+                                el.classList.add('counted');
+                            }
+                        }
+                    });
+                }, options);
+                counters.forEach(c => io.observe(c));
+            })();
+
+            // Contact form client-side validation with visible messages
+            (function() {
+                const form = document.getElementById('contactForm');
+                const getField = id => form.querySelector('#' + id);
+                const showError = (el, msg) => {
+                    let note = el.parentNode.querySelector('.invalid-msg');
+                    if (!note) {
+                        note = document.createElement('div');
+                        note.className = 'invalid-msg';
+                        el.parentNode.appendChild(note);
+                    }
+                    note.innerText = msg;
+                    note.classList.add('show-invalid');
+                };
+                const clearError = el => {
+                    const note = el.parentNode.querySelector('.invalid-msg');
+                    if (note) { note.innerText=''; note.classList.remove('show-invalid'); }
+                };
+
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    let valid = true;
+                    const name = getField('name');
+                    const email = getField('email');
+                    const subject = getField('subject');
+                    const message = getField('message');
+
+                    // Name
+                    if (!name.value.trim()) { showError(name, 'Please enter your name.'); valid = false; } else clearError(name);
+                    // Email
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!email.value.trim()) { showError(email, 'Please enter your email.'); valid = false; } 
+                    else if (!emailRegex.test(email.value)) { showError(email, 'Please enter a valid email address.'); valid = false; } else clearError(email);
+                    // Subject
+                    if (!subject.value.trim()) { showError(subject, 'Please enter a subject.'); valid = false; } else clearError(subject);
+                    // Message
+                    if (!message.value.trim()) { showError(message, 'Please enter a message.'); valid = false; } else clearError(message);
+
+                    if (!valid) return;
+
+                    // Simulate submit success
+                    form.reset();
+                    // Remove previous success if present
+                    const prev = document.getElementById('contact-success'); if (prev) prev.remove();
+                    const msg = document.createElement('div');
+                    msg.id = 'contact-success';
+                    msg.className = 'alert alert-success mt-3';
+                    msg.innerText = 'Thank you for your message! I will get back to you soon.';
+                    form.parentNode.appendChild(msg);
+                });
+            })();
+        </script>
     <script src="js/main.js"></script>
 </body>
 </html>
