@@ -1,370 +1,141 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Maryam Ghanem — Full-Stack Developer specializing in Laravel, PHP, MySQL, product-focused web applications, and AI-enabled systems." />
-  <meta name="theme-color" content="#0b1020" />
-  <meta property="og:title" content="Maryam Ghanem — Full-Stack Developer" />
-  <meta property="og:description" content="2+ years of hands-on software development experience across Laravel, full-stack web applications, product development, and AI/NLP projects." />
-  <meta property="og:type" content="website" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Full-Stack Developer with 2+ years of hands-on experience building Laravel applications, backend systems, APIs, databases, and responsive web products.">
+  <meta name="theme-color" content="#1d1720">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="Maryam Ghanem | Full-Stack Developer">
+  <meta property="og:description" content="Laravel-focused full-stack developer building reliable backend systems, thoughtful interfaces, and complete web products.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-maryam-ghanem.webp">
+  <meta property="og:image:alt" content="Maryam Ghanem, Full-Stack Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Maryam Ghanem | Full-Stack Developer">
+  <meta name="twitter:description" content="Laravel-focused full-stack developer building reliable systems and thoughtful digital products.">
+  <meta name="twitter:image" content="assets/og-maryam-ghanem.webp">
   <title>Maryam Ghanem | Full-Stack Developer</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const savedTheme = localStorage.getItem('mg-theme');
+      const systemTheme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = savedTheme || systemTheme;
+    } catch { /* The system theme remains a safe fallback. */ }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/mg-mark.png">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Maryam Ghanem home">
-        <span class="brand-mark">MG</span>
-        <span class="brand-copy">
-          <strong>Maryam Ghanem</strong>
-          <small>Full-Stack Developer</small>
-        </span>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" data-header>
+    <div class="container nav-shell">
+      <a class="brand" href="#home" aria-label="Maryam Ghanem, home">
+        <span class="brand-mark" aria-hidden="true">MG<span class="brand-dot">.</span></span>
+        <span class="brand-role">Full-Stack Developer</span>
       </a>
-
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
-        <span></span><span></span><span></span>
-      </button>
-
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#services">Services</a>
-        <a class="nav-cta" href="#contact">Let's work together</a>
+        <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#contact">Contact</a>
       </nav>
+      <div class="nav-actions">
+        <a class="linkedin-link" href="https://www.linkedin.com/in/maryam-ghanem-672a5a294" target="_blank" rel="noopener noreferrer" aria-label="Maryam Ghanem on LinkedIn (opens in a new tab)"><span aria-hidden="true">in</span></a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Change color theme"><span class="theme-icon" aria-hidden="true"></span></button>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero section">
-      <div class="container hero-grid">
+    <section class="hero section" id="home">
+      <div class="container hero-layout">
         <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="status-dot"></span> Available for freelance collaboration</p>
-          <h1>I build reliable web products with <span>Laravel, clean backend logic, and practical UX.</span></h1>
-          <p class="hero-lead">
-            Full-stack developer with <strong>2+ years of hands-on software development experience</strong> across
-            real products, client work, academic systems, and deployed web applications.
-          </p>
-
+          <p class="availability"><span aria-hidden="true"></span> Available for freelance collaboration</p>
+          <p class="hero-intro">Hello, I’m Maryam — a Full-Stack Developer.</p>
+          <h1>I build the systems behind <em>thoughtful</em> digital products.</h1>
+          <p class="hero-lead">2+ years of hands-on software development experience, with a strong focus on Laravel, backend architecture, databases, APIs, and complete responsive web applications.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">View selected work</a>
-            <a class="btn btn-secondary" href="mailto:maryam.ghanem213@gmail.com">Email me</a>
+            <a class="button button-primary magnetic" href="#work">View my work <span aria-hidden="true">↘</span></a>
+            <a class="button button-secondary magnetic" href="#collaborate">Let’s collaborate <span aria-hidden="true">→</span></a>
           </div>
-
-          <div class="hero-proof" aria-label="Highlights">
-            <div><strong>2+ years</strong><span>hands-on development</span></div>
-            <div><strong>Laravel</strong><span>backend & full-stack focus</span></div>
-            <div><strong>Deployed</strong><span>real-world web projects</span></div>
+          <div class="hero-meta" aria-label="Professional highlights">
+            <div><strong>2+ years</strong><span>Hands-on development</span></div>
+            <div><strong>Laravel → UI</strong><span>End-to-end delivery</span></div>
+            <div><strong>Lebanon</strong><span>Open to remote work</span></div>
           </div>
         </div>
-
-        <aside class="hero-card reveal" aria-label="Developer profile card">
-          <div class="profile-orbit orbit-one"></div>
-          <div class="profile-orbit orbit-two"></div>
-          <div class="profile-avatar" aria-hidden="true">MG</div>
-          <p class="profile-kicker">Maryam Ghanem</p>
-          <h2>Full-Stack Developer</h2>
-          <p>Laravel • PHP • MySQL • JavaScript • APIs • AI/NLP</p>
-          <div class="profile-links">
-            <a href="https://github.com/Maryamghanem64" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/maryam-ghanem-672a5a294" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="mailto:maryam.ghanem213@gmail.com">Email</a>
+        <div class="hero-stage reveal" aria-label="Interactive software architecture sculpture">
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="scene" data-scene aria-hidden="true">
+            <div class="orbit orbit-a"><span class="orbit-node"></span></div><div class="orbit orbit-b"><span class="orbit-node"></span></div><div class="orbit orbit-c"></div>
+            <div class="core"><span class="core-label">MG</span><span class="core-code">{ build }</span></div>
+            <div class="stack-chip chip-laravel"><small>Framework</small><b>Laravel</b></div>
+            <div class="stack-chip chip-api"><small>Interface</small><b>REST API</b></div>
+            <div class="stack-chip chip-data"><small>Data layer</small><b>MySQL</b></div>
           </div>
-        </aside>
+          <p class="stage-caption"><span>01</span> Architecture, logic, and interface — designed as one system.</p>
+        </div>
+      </div>
+      <div class="container hero-footer reveal">
+        <div class="social-row"><span>Find me</span><a href="https://github.com/Maryamghanem64" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/maryam-ghanem-672a5a294" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:maryam.ghanem213@gmail.com">Email ↗</a></div>
+        <a class="scroll-cue" href="#work">Selected work ↓</a>
       </div>
     </section>
 
-    <section class="section about" id="about">
-      <div class="container two-col">
-        <div class="section-heading reveal">
-          <p class="eyebrow">About</p>
-          <h2>Developer mindset first. Tools second.</h2>
-        </div>
-        <div class="about-copy reveal">
-          <p>
-            I’m a software developer from Lebanon with a background in Communication & Computer Networks Engineering and
-            2+ years of hands-on experience building software projects. My work has grown from PHP and database foundations
-            into Laravel-based systems, React/Vue interfaces, client-facing applications, product development, deployment,
-            testing, and AI/NLP experimentation.
-          </p>
-          <p>
-            I focus on building applications that are understandable, maintainable, and useful — from authentication,
-            CRUD flows, database modeling and business rules to responsive interfaces, payments, deployment, and API integrations.
-          </p>
-          <p>
-            I’m open to collaborating with freelancers, studios, and small teams on web development, backend systems,
-            product MVPs, dashboards, e-commerce, and Laravel projects.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section work" id="work">
+    <section class="section work-section" id="work">
       <div class="container">
-        <div class="section-heading wide reveal">
-          <div>
-            <p class="eyebrow">Selected work</p>
-            <h2>Projects that show how I actually build.</h2>
-          </div>
-          <p>Selected from recent product, client, academic, and studio work.</p>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card featured reveal">
-            <div class="project-topline">
-              <span class="project-type">Product</span>
-              <span class="project-status">Live MVP</span>
-            </div>
-            <div class="project-visual plansi-visual" aria-hidden="true">
-              <span>PLANSI</span>
-              <small>Plan what matters.</small>
-            </div>
-            <div class="project-body">
-              <h3>PLANSI — Productivity Web App</h3>
-              <p>
-                A Laravel productivity application for organizing tasks, priorities, categories, deadlines, filters,
-                and progress with responsive dashboard flows and production deployment.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Laravel</li><li>MySQL</li><li>Tailwind CSS</li><li>Vite</li><li>Testing</li>
-              </ul>
-              <div class="project-links">
-                <a href="https://plansi-production.up.railway.app" target="_blank" rel="noreferrer">Live demo ↗</a>
-              </div>
-            </div>
+        <div class="section-head reveal"><div><p class="section-index">01 / Selected work</p><h2>Real systems, presented with the depth they deserve.</h2></div><p>A selection of shipped products, client work, internship development, and research-led software.</p></div>
+        <div class="project-list">
+          <article class="project project-featured reveal" data-tilt>
+            <a class="project-media" href="https://plansi-production.up.railway.app" target="_blank" rel="noopener noreferrer" aria-label="Open the live PLANSI website in a new tab"><img src="assets/projects/plansi.webp" alt="PLANSI landing page showing its task planning dashboard" width="1265" height="712" loading="eager"><span class="media-badge">Live product</span></a>
+            <div class="project-content"><div class="project-number">01</div><p class="project-kind">Independent product · Full-stack</p><h3>PLANSI</h3><p class="project-tagline">Plan what matters.</p><p>A calm productivity application for turning priorities and deadlines into a clear, manageable workflow—with authentication, categories, status tracking, filtering, and responsive dashboard interactions.</p><dl class="project-details"><div><dt>Role</dt><dd>Product & full-stack development</dd></div><div><dt>Stack</dt><dd>Laravel, MySQL, Tailwind CSS, Vite</dd></div><div><dt>Focus</dt><dd>Task flows, prioritization, responsive UX</dd></div></dl><div class="project-actions"><a href="https://plansi-production.up.railway.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a></div></div>
           </article>
-
-          <article class="project-card featured reveal">
-            <div class="project-topline">
-              <span class="project-type">Client project</span>
-              <span class="project-status">Deployed</span>
-            </div>
-            <div class="project-visual jewelry-visual" aria-hidden="true">
-              <span>RIKAZ × LUJAIN</span>
-              <small>Silver jewelry store</small>
-            </div>
-            <div class="project-body">
-              <h3>Rikaz × Lujain — E-Commerce Store</h3>
-              <p>
-                A full-stack Arabic e-commerce experience for two silver-jewelry collections, with product management,
-                customer flows, responsive design, business-specific product attributes, and Railway deployment.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Laravel</li><li>PHP</li><li>MySQL</li><li>Blade</li><li>Railway</li>
-              </ul>
-              <div class="project-links">
-                <a href="https://rikaz-lujain-store-production.up.railway.app" target="_blank" rel="noreferrer">Live site ↗</a>
-                <a href="https://github.com/Maryamghanem64/rikaz-lujain-store" target="_blank" rel="noreferrer">GitHub ↗</a>
-              </div>
-            </div>
+          <article class="project project-featured project-reversed reveal" data-tilt>
+            <a class="project-media" href="https://rikaz-lujain-store-production.up.railway.app" target="_blank" rel="noopener noreferrer" aria-label="Open the live Rikaz and Lujain store in a new tab"><img src="assets/projects/rikaz-lujain.webp" alt="Arabic Rikaz and Lujain silver jewelry store landing page" width="1265" height="712" loading="lazy"><span class="media-badge">Client project</span></a>
+            <div class="project-content"><div class="project-number">02</div><p class="project-kind">Client e-commerce · Arabic RTL</p><h3>Rikaz × Lujain</h3><p class="project-tagline">Two collections. One carefully structured store.</p><p>A silver jewelry commerce platform uniting men’s and women’s collections with product discovery, cart and guest checkout, order tracking, delivery zones, payment-proof workflows, inventory reservation, and a full admin experience.</p><dl class="project-details"><div><dt>Role</dt><dd>Full-stack development</dd></div><div><dt>Stack</dt><dd>Laravel, MySQL, Blade, Tailwind, Alpine.js</dd></div><div><dt>Focus</dt><dd>Commerce, inventory integrity, Arabic RTL</dd></div></dl><div class="project-actions"><a href="https://rikaz-lujain-store-production.up.railway.app" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/Maryamghanem64/rikaz-lujain-store" target="_blank" rel="noopener noreferrer">Repository ↗</a></div></div>
           </article>
-
-          <article class="project-card reveal">
-            <div class="project-topline">
-              <span class="project-type">Full-stack system</span>
-              <span class="project-status">Laravel</span>
-            </div>
-            <div class="project-body project-body-only">
-              <h3>Schedora — Appointment Management System</h3>
-              <p>
-                Multi-role appointment platform for admins, providers, and clients with scheduling, working hours,
-                service management, Stripe payment flows, reviews, notifications, and role-based access control.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Laravel</li><li>MySQL</li><li>Tailwind</li><li>Stripe</li><li>RBAC</li>
-              </ul>
-              <div class="project-links">
-                <a href="https://github.com/Maryamghanem64/apointment-system" target="_blank" rel="noreferrer">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-topline">
-              <span class="project-type">AI / NLP</span>
-              <span class="project-status">Research platform</span>
-            </div>
-            <div class="project-body project-body-only">
-              <h3>Arabic NLP Comparative Analysis Platform</h3>
-              <p>
-                A research-oriented platform that integrates multiple Arabic NLP analyzers, normalizes their outputs,
-                compares agreement and conflicts, and performs feature-specific expert fusion with a Vue frontend.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Python</li><li>FastAPI</li><li>Vue 3</li><li>Arabic NLP</li><li>REST APIs</li>
-              </ul>
-              <div class="project-links">
-                <a href="https://github.com/Maryamghanem64/arabic-nlp-platform" target="_blank" rel="noreferrer">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-topline">
-              <span class="project-type">Internship project</span>
-              <span class="project-status">Laravel + React</span>
-            </div>
-            <div class="project-body project-body-only">
-              <h3>Smart Meeting Room</h3>
-              <p>
-                A full-stack meeting-room system developed with Laravel REST APIs, React.js, and MySQL, covering
-                authentication, room booking, meeting workflows, admin controls, and resource-management concepts.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Laravel</li><li>React.js</li><li>MySQL</li><li>REST APIs</li><li>Authentication</li>
-              </ul>
-              <div class="project-links">
-                <a href="https://github.com/Maryamghanem64?tab=repositories" target="_blank" rel="noreferrer">GitHub profile ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card archive-card reveal">
-            <div class="project-topline">
-              <span class="project-type">Earlier work</span>
-              <span class="project-status">Foundation</span>
-            </div>
-            <div class="project-body project-body-only">
-              <h3>Earlier PHP & Laravel Projects</h3>
-              <p>
-                Earlier work includes a PHP/MySQL blog platform and meeting-room / workflow projects that helped build
-                my foundation in CRUD architecture, authentication, database design, and backend logic.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/Maryamghanem64?tab=repositories" target="_blank" rel="noreferrer">View all repositories ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section experience" id="experience">
-      <div class="container">
-        <div class="section-heading wide reveal">
-          <div>
-            <p class="eyebrow">Experience snapshot</p>
-            <h2>2+ years of continuous, hands-on building.</h2>
-          </div>
-          <p>Project-based experience across internships, academic work, client delivery, and independently shipped products.</p>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item reveal">
-            <span class="timeline-year">2026</span>
-            <div>
-              <h3>Product & client delivery</h3>
-              <p>Built and shipped PLANSI, worked on the Rikaz × Lujain client store, and continued full-stack Laravel development with deployment, QA, and production-focused workflows.</p>
-            </div>
-          </article>
-          <article class="timeline-item reveal">
-            <span class="timeline-year">2025–2026</span>
-            <div>
-              <h3>Full-stack appointment platform</h3>
-              <p>Developed Schedora during an internship, including multi-role booking flows, availability logic, dashboards, payments, reviews, and access-control rules.</p>
-            </div>
-          </article>
-          <article class="timeline-item reveal">
-            <span class="timeline-year">2024–2025</span>
-            <div>
-              <h3>Laravel + React foundations</h3>
-              <p>Worked on Smart Meeting Room and earlier web systems, building practical experience with Laravel, React, MySQL, APIs, authentication, CRUD, and database-driven workflows.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section services" id="services">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Freelance services</p>
-          <h2>Where I can contribute.</h2>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-card reveal">
-            <span>01</span>
-            <h3>Laravel Web Applications</h3>
-            <p>Authentication, dashboards, CRUD systems, business logic, validation, roles, permissions, and deployment.</p>
-          </article>
-          <article class="service-card reveal">
-            <span>02</span>
-            <h3>Backend & Database Development</h3>
-            <p>REST APIs, MySQL schema design, migrations, relationships, server-side workflows, and integration logic.</p>
-          </article>
-          <article class="service-card reveal">
-            <span>03</span>
-            <h3>Responsive Frontend Implementation</h3>
-            <p>Blade, HTML, CSS, Tailwind, Bootstrap, JavaScript, and responsive UI implementation from existing designs.</p>
-          </article>
-          <article class="service-card reveal">
-            <span>04</span>
-            <h3>MVP & Product Collaboration</h3>
-            <p>Turning a scoped idea into a testable MVP, integrating third-party services, QA, iteration, and production deployment.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section skills" id="skills">
-      <div class="container two-col">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Core stack</p>
-          <h2>Technologies I use to ship.</h2>
-        </div>
-        <div class="skill-groups reveal">
-          <div>
-            <h3>Backend</h3>
-            <p>PHP, Laravel, REST APIs, Authentication, RBAC, Stripe integrations</p>
-          </div>
-          <div>
-            <h3>Data</h3>
-            <p>MySQL, SQL, schema design, migrations, relationships, validation</p>
-          </div>
-          <div>
-            <h3>Frontend</h3>
-            <p>Blade, HTML5, CSS3, JavaScript, Tailwind CSS, Bootstrap, Vue 3</p>
-          </div>
-          <div>
-            <h3>AI & Tooling</h3>
-            <p>Python, FastAPI, NLP integration, Git/GitHub, Railway, Vercel, Postman</p>
+          <div class="project-grid-secondary">
+            <article class="project-card reveal" data-tilt><div class="project-card-visual visual-schedora" aria-label="Schedora interface preview pending"><div class="flow-row"><span>Client</span><i></i><span>Provider</span><i></i><span>Admin</span></div><div class="flow-panel"><b>Schedora</b><small>Booking → Payment → Review</small></div><p>Interface preview pending</p></div><div class="project-card-body"><p class="project-kind">Appointment platform · Internship</p><h3>Schedora</h3><p>A three-role appointment system with availability rules, working hours, holidays, Stripe test payments, notifications, reviews, dashboards, and permission-based access.</p><ul class="tag-list" aria-label="Schedora technologies"><li>Laravel 10</li><li>MySQL</li><li>Stripe</li><li>RBAC</li></ul><a class="card-link" href="https://github.com/Maryamghanem64/apointment-system" target="_blank" rel="noopener noreferrer">View repository ↗</a></div></article>
+            <article class="project-card reveal" data-tilt><div class="project-card-visual visual-nlp" aria-label="Arabic NLP platform interface preview pending"><div class="nlp-word" lang="ar" dir="rtl">تحليل</div><div class="nlp-signals"><span>Compare</span><span>Normalize</span><span>Fuse</span></div><p>Interface preview pending</p></div><div class="project-card-body"><p class="project-kind">Research platform · Collaborative</p><h3>Arabic NLP Comparative Platform</h3><p>A research workbench that integrates Arabic NLP analyzers, normalizes outputs, compares agreement and conflict, and produces auditable, capability-aware expert fusion.</p><ul class="tag-list" aria-label="Arabic NLP platform technologies"><li>FastAPI</li><li>Vue 3</li><li>Python</li><li>Arabic NLP</li></ul><a class="card-link" href="https://github.com/Maryamghanem64/arabic-nlp-platform" target="_blank" rel="noopener noreferrer">View repository ↗</a></div></article>
+            <article class="project-card project-card-wide reveal" data-tilt><div class="project-card-visual visual-room" aria-label="Smart Meeting Room interface preview pending"><div class="room-grid"><span>Room A</span><span>09:30</span><span>Booked</span><span>Minutes</span></div><p>Interface preview pending</p></div><div class="project-card-body"><p class="project-kind">Earlier full-stack development · Internship</p><h3>Smart Meeting Room</h3><p>A Laravel and React meeting-room system covering authentication, room booking, meeting workflows, administration, and minutes management—an important foundation in Maryam’s full-stack progression.</p><ul class="tag-list" aria-label="Smart Meeting Room technologies"><li>Laravel</li><li>React</li><li>MySQL</li><li>REST APIs</li></ul><div class="project-actions compact"><a href="https://github.com/Maryamghanem64/meeting_room" target="_blank" rel="noopener noreferrer">Backend ↗</a><a href="https://github.com/Maryamghanem64/rooma-meeting-room" target="_blank" rel="noopener noreferrer">Frontend ↗</a></div></div></article>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section contact" id="contact">
-      <div class="container contact-card reveal">
-        <div>
-          <p class="eyebrow">Let’s collaborate</p>
-          <h2>Need a Laravel developer or a technical partner for a scoped build?</h2>
-          <p>I’m open to freelance collaborations, implementation support, and product-focused web projects.</p>
-        </div>
-        <div class="contact-actions">
-          <a class="btn btn-primary" href="mailto:maryam.ghanem213@gmail.com">maryam.ghanem213@gmail.com</a>
-          <button class="btn btn-secondary copy-email" type="button" data-email="maryam.ghanem213@gmail.com">Copy email</button>
-          <a class="text-link" href="https://github.com/Maryamghanem64" target="_blank" rel="noreferrer">GitHub profile ↗</a>
-          <a class="text-link" href="https://www.linkedin.com/in/maryam-ghanem-672a5a294" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        </div>
-      </div>
-    </section>
+    <section class="section about-section" id="about"><div class="container about-grid"><div class="about-intro reveal"><p class="section-index">02 / About</p><h2>Structured thinking, from database to interface.</h2><div class="about-monogram" aria-hidden="true">M<span>G</span></div></div><div class="about-copy reveal"><p class="about-lead">I’m a Full-Stack Developer who enjoys transforming ideas into software systems that feel clear, dependable, and useful.</p><p>My work centers on Laravel, backend logic, relational databases, APIs, and complete web applications. I care about how data is modeled, how business rules behave, and how the final interface supports the person using it.</p><p>Across independent products, internships, university work, and client development, I’ve built practical experience taking features from a rough requirement through implementation, responsive refinement, testing, and deployment.</p><div class="principles" aria-label="Development principles"><div><span>01</span><strong>Understand the real workflow</strong></div><div><span>02</span><strong>Design maintainable foundations</strong></div><div><span>03</span><strong>Ship, test, learn, improve</strong></div></div></div></div></section>
+
+    <section class="section experience-section" id="experience"><div class="container"><div class="section-head reveal"><div><p class="section-index">03 / Experience</p><h2>A progression built through real work.</h2></div><p>Project-based experience across technical foundations, internships, research, independent products, and client delivery.</p></div><div class="timeline">
+      <article class="timeline-item reveal"><div class="timeline-date"><span>Foundation</span><small>PHP → Laravel</small></div><div class="timeline-dot" aria-hidden="true"></div><div class="timeline-copy"><h3>Backend and database foundations</h3><p>Built practical experience with PHP, Laravel, MySQL, authentication, CRUD architecture, relational data, and workflow-driven systems through early web projects.</p></div></article>
+      <article class="timeline-item reveal"><div class="timeline-date"><span>2025</span><small>Internship development</small></div><div class="timeline-dot" aria-hidden="true"></div><div class="timeline-copy"><h3>From API logic to complete interfaces</h3><p>Developed Smart Meeting Room across Laravel REST APIs and React, then expanded into more complex multi-role application flows and production-minded development.</p></div></article>
+      <article class="timeline-item reveal"><div class="timeline-date"><span>2026</span><small>Products & client work</small></div><div class="timeline-dot" aria-hidden="true"></div><div class="timeline-copy"><h3>Shipping systems with real users in mind</h3><p>Built PLANSI, delivered the Rikaz × Lujain commerce platform, developed Schedora, and collaborated on an Arabic NLP research platform—covering deployment, testing, data integrity, and responsive UX.</p></div></article>
+    </div></div></section>
+
+    <section class="section services-section" id="services"><div class="container"><div class="section-head reveal"><div><p class="section-index">04 / Services</p><h2>Ways I can contribute to your next build.</h2></div><p>Focused, practical development support for founders, freelancers, studios, and teams.</p></div><div class="service-grid">
+      <article class="service-card reveal"><span>01</span><h3>Full-Stack Web Development</h3><p>Complete, responsive applications from backend architecture and database workflows to frontend implementation.</p></article>
+      <article class="service-card reveal"><span>02</span><h3>Laravel Development</h3><p>Authentication, dashboards, business logic, roles, permissions, database integration, and production-ready features.</p></article>
+      <article class="service-card reveal"><span>03</span><h3>Backend & REST APIs</h3><p>Well-structured endpoints, validation, application logic, integrations, and secure data flows.</p></article>
+      <article class="service-card reveal"><span>04</span><h3>Database Design</h3><p>Relational modeling, MySQL schemas, migrations, constraints, data integrity, and maintainable query workflows.</p></article>
+      <article class="service-card reveal"><span>05</span><h3>Existing Project Improvement</h3><p>Debugging, feature development, responsive refinement, code cleanup, and deployment preparation.</p></article>
+    </div></div></section>
+
+    <section class="section skills-section" id="skills"><div class="container skills-layout"><div class="skills-heading reveal"><p class="section-index">05 / Capabilities</p><h2>Technology with a job to do.</h2><p>I choose tools around product needs, maintainability, and the people who will use the result.</p></div><div class="skill-groups">
+      <article class="skill-group reveal"><span>Backend</span><h3>Laravel · PHP · REST APIs · Authentication · MVC · RBAC</h3></article>
+      <article class="skill-group reveal"><span>Database</span><h3>MySQL · SQL · Relational modeling · Migrations · Validation</h3></article>
+      <article class="skill-group reveal"><span>Frontend</span><h3>HTML · CSS · JavaScript · Blade · Tailwind · Bootstrap · Responsive design</h3></article>
+      <article class="skill-group reveal"><span>Tools</span><h3>Git · GitHub · Vite · Railway · Vercel · Postman</h3></article>
+      <article class="skill-group reveal"><span>Additional experience</span><h3>Python · FastAPI · Vue 3 · React · Arabic NLP integration</h3></article>
+    </div></div></section>
+
+    <section class="section collaboration-section" id="collaborate"><div class="container collaboration-card reveal"><p class="section-index">Available for thoughtful collaborations</p><h2>Have a project in mind?</h2><p>I’m open to freelance collaborations, development partnerships, and opportunities to build meaningful digital products.</p><a class="button button-light magnetic" href="mailto:maryam.ghanem213@gmail.com">Let’s work together ↗</a></div></section>
+    <section class="section contact-section" id="contact"><div class="container contact-layout"><div class="contact-copy reveal"><p class="section-index">06 / Contact</p><h2>Let’s build something clear, useful, and built to last.</h2><p>Available for freelance collaboration and software development opportunities.</p></div><div class="contact-list reveal"><a href="mailto:maryam.ghanem213@gmail.com"><span>Email</span><strong>maryam.ghanem213@gmail.com</strong><i aria-hidden="true">↗</i></a><a href="https://www.linkedin.com/in/maryam-ghanem-672a5a294" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Connect professionally</strong><i aria-hidden="true">↗</i></a><a href="https://github.com/Maryamghanem64" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>Explore the code</strong><i aria-hidden="true">↗</i></a></div></div></section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-wrap">
-      <p>© 2026 Maryam Ghanem. Built to show real work, not just a list of tools.</p>
-      <a href="#top">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <script src="js/main.js"></script>
+  <footer class="site-footer"><div class="container footer-layout"><p>Designed & developed by Maryam Ghanem.</p><p>© <span data-year>2026</span> All rights reserved.</p><a href="#home">Back to top ↑</a></div></footer>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

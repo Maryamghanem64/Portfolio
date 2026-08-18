@@ -1,45 +1,63 @@
-# Maryam Ghanem — Professional Portfolio
+# Maryam Ghanem — Full-Stack Developer Portfolio
 
-A refreshed freelance-ready portfolio presenting Maryam Ghanem as a **Full-Stack Developer with 2+ years of hands-on software development experience**, with a strong focus on Laravel, PHP, MySQL, API-driven systems, and responsive web applications.
+A premium, dependency-free portfolio for Maryam Ghanem, a Laravel-focused Full-Stack Developer with 2+ years of hands-on software development experience.
 
-## Portfolio positioning
+## Positioning
 
-- Full-Stack Developer
-- 2+ years of hands-on project experience
-- Laravel / PHP / MySQL specialization
-- REST APIs and database-driven systems
-- Responsive frontend implementation
-- Product, internship, academic, and client project experience
-- Open to freelance collaboration
+- Laravel, PHP, MySQL, REST APIs, and responsive full-stack applications
+- Real project experience across independent products, internships, university work, research, and client delivery
+- Available for freelance collaboration and software development opportunities
 
-## Featured work
+## Featured projects
 
-1. **PLANSI** — Productivity Web Application
-2. **Rikaz × Lujain** — Client Silver Jewelry E-Commerce Store
-3. **Schedora** — Appointment Management Platform
-4. **Arabic NLP Comparative Analysis Platform** — Collaborative senior project
-5. **Smart Meeting Room** — Laravel + React internship project
+1. [PLANSI](https://plansi-production.up.railway.app) — Laravel productivity web application
+2. [Rikaz × Lujain](https://rikaz-lujain-store-production.up.railway.app) — Arabic RTL silver jewelry e-commerce platform
+3. [Schedora](https://github.com/Maryamghanem64/apointment-system) — Multi-role appointment management system
+4. [Arabic NLP Comparative Platform](https://github.com/Maryamghanem64/arabic-nlp-platform) — FastAPI and Vue research workbench
+5. Smart Meeting Room — [Laravel backend](https://github.com/Maryamghanem64/meeting_room) and [React frontend](https://github.com/Maryamghanem64/rooma-meeting-room)
 
-## Core stack
+## Design and interaction
 
-PHP, Laravel, MySQL, JavaScript, React.js, Vue 3, Blade, Tailwind CSS, Bootstrap, Python, FastAPI, REST APIs, Git/GitHub, Railway, Vercel.
+- Deep plum, aubergine, lavender, ivory, and charcoal visual system
+- CSS 3D hero sculpture with restrained pointer response
+- Editorial project case-study layouts with verified live-site captures
+- Dark and light themes with system detection and persisted preference
+- Purposeful reveal, hover, tilt, and magnetic-button feedback
+- Dedicated mobile navigation and responsive layouts from 320px upward
+- Reduced-motion support, semantic headings, keyboard navigation, visible focus states, and descriptive image text
 
-## Contact
+## Project structure
 
-- GitHub: `https://github.com/Maryamghanem64`
-- LinkedIn: `https://www.linkedin.com/in/maryam-ghanem-672a5a294`
-- Email: `maryam.ghanem213@gmail.com`
+```text
+Portfolio/
+├── assets/
+│   ├── projects/
+│   ├── mg-mark.png
+│   └── og-maryam-ghanem.webp
+├── css/style.css
+├── js/main.js
+├── index.html
+└── README.md
+```
 
 ## Run locally
 
-Open `index.html` directly in a browser, or run:
+No build step or package installation is required.
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Open `http://localhost:8000`.
+
+You can also open `index.html` directly, but a local server is preferred for consistent asset loading.
 
 ## Deployment
 
-This is a static portfolio and can be deployed on GitHub Pages, Vercel, or Netlify.
+The site is static and can be deployed to GitHub Pages, Vercel, Netlify, or any static host.
+
+## Contact
+
+- [GitHub](https://github.com/Maryamghanem64)
+- [LinkedIn](https://www.linkedin.com/in/maryam-ghanem-672a5a294)
+- [Email](mailto:maryam.ghanem213@gmail.com)
