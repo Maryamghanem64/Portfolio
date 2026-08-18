@@ -18,13 +18,14 @@ A premium, dependency-free portfolio for Maryam Ghanem, a Laravel-focused Full-S
 
 ## Design and interaction
 
+- IBM Plex Sans with selective IBM Plex Mono technical labels
 - Deep plum, aubergine, lavender, ivory, and charcoal visual system
-- CSS 3D hero sculpture with restrained pointer response
-- Editorial project case-study layouts with verified live-site captures
+- CSS 3D hero diagram with restrained pointer response
+- Editorial project layouts with verified live-site captures
+- Text-based treatments when real project screenshots are unavailable
 - Dark and light themes with system detection and persisted preference
-- Purposeful reveal, hover, tilt, and magnetic-button feedback
-- Dedicated mobile navigation and responsive layouts from 320px upward
-- Reduced-motion support, semantic headings, keyboard navigation, visible focus states, and descriptive image text
+- Focus-managed mobile navigation and responsive layouts from 320px upward
+- Reduced-motion support, semantic headings, visible focus states, and descriptive image text
 
 ## Project structure
 
