@@ -167,33 +167,72 @@
     });
   }
 
-  if (!reducedMotion.matches && finePointer.matches) {
-    document.querySelectorAll('[data-media-tilt]').forEach((media) => {
-      let mediaFrame = 0;
-      let latestMediaEvent = null;
-
-      media.addEventListener('pointermove', (event) => {
-        latestMediaEvent = event;
-        if (mediaFrame) return;
-
-        mediaFrame = requestAnimationFrame(() => {
-          const bounds = media.getBoundingClientRect();
-          const x = (latestMediaEvent.clientX - bounds.left) / bounds.width - 0.5;
-          const y = (latestMediaEvent.clientY - bounds.top) / bounds.height - 0.5;
-
-          media.style.transform = `perspective(1200px) rotateX(${(-y * 1.2).toFixed(2)}deg) rotateY(${(x * 1.2).toFixed(2)}deg)`;
-          mediaFrame = 0;
-        });
-      });
-
-      media.addEventListener('pointerleave', () => {
-        if (mediaFrame) cancelAnimationFrame(mediaFrame);
-        mediaFrame = 0;
-        media.style.transform = '';
-      });
-    });
-  }
-
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
+})();
+
+(() => {
+  const dialog = document.querySelector('#project-image-dialog');
+  const image = document.querySelector('#project-dialog-image');
+  const caption = document.querySelector('#project-dialog-caption');
+  const closeButton = document.querySelector('#project-dialog-close');
+
+  if (!dialog || !image || !caption || !closeButton) return;
+
+  let trigger;
+  let previousOverflow = '';
+  let pressedBackdrop = false;
+
+  document.querySelectorAll('[data-preview]').forEach((button) => {
+    const source = button.dataset.image;
+    const sourceImage = button.closest('.project-showcase')?.querySelector('.showcase-image');
+
+    if (!source || !sourceImage) return;
+
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (typeof dialog.showModal !== 'function') {
+        window.open(source, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      trigger = button;
+      previousOverflow = document.body.style.overflow;
+      image.width = Number(sourceImage.getAttribute('width'));
+      image.height = Number(sourceImage.getAttribute('height'));
+      image.alt = sourceImage.alt;
+      image.src = source;
+      caption.textContent = button.dataset.caption || sourceImage.alt;
+
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+      closeButton.focus();
+    });
+  });
+
+  closeButton.addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    event.preventDefault();
+    closeButton.focus();
+  });
+
+  dialog.addEventListener('pointerdown', (event) => {
+    pressedBackdrop = event.target === dialog;
+  });
+
+  dialog.addEventListener('click', (event) => {
+    if (pressedBackdrop && event.target === dialog) dialog.close();
+    pressedBackdrop = false;
+  });
+
+  dialog.addEventListener('close', () => {
+    document.body.style.overflow = previousOverflow;
+    image.removeAttribute('src');
+    image.alt = '';
+    pressedBackdrop = false;
+    trigger?.focus({ preventScroll: true });
+    trigger = null;
+  });
 })();
