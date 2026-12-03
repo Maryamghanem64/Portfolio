@@ -3,33 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maryam Ghanem | Junior Full-Stack Developer</title>
-  <meta name="description" content="Maryam Ghanem, a junior full-stack developer in Lebanon working with Laravel, React, TypeScript, Node.js, REST APIs and database-driven applications.">
+  <meta name="description" content="Maryam Ghanem is a Full-Stack Developer with 2+ years of hands-on experience building Laravel applications, backend systems, APIs, databases, and responsive web products.">
   <meta name="theme-color" content="#1d1720">
   <meta name="color-scheme" content="dark light">
-  <link rel="canonical" href="https://maryamghanem.netlify.app/">
+
+  <link rel="canonical" href="https://portfolio-one-roan-83xgqza1ky.vercel.app/">
+
+  <meta property="og:title" content="Maryam Ghanem | Full-Stack Developer">
+  <meta property="og:description" content="Laravel-focused Full-Stack Developer building backend systems, APIs, databases, and complete web applications.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Maryam Ghanem | Junior Full-Stack Developer">
-  <meta property="og:description" content="Explore full-stack development, backend systems, client projects and applied AI work by Maryam Ghanem.">
-  <meta property="og:url" content="https://maryamghanem.netlify.app/">
-  <meta property="og:image" content="https://maryamghanem.netlify.app/assets/og-maryam-ghanem.webp">
+  <meta property="og:url" content="https://portfolio-one-roan-83xgqza1ky.vercel.app/">
+  <meta property="og:image" content="https://portfolio-one-roan-83xgqza1ky.vercel.app/assets/og-maryam-ghanem.webp">
   <meta property="og:image:width" content="1672">
-  <meta property="og:image:height" content="941">
-  <meta property="og:image:alt" content="Maryam Ghanem, Full-Stack Developer — branded purple 3D artwork">
+  <meta property="og:image:height" content="940">
+  <meta property="og:image:alt" content="Maryam Ghanem, Full-Stack Developer">
+
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Maryam Ghanem | Junior Full-Stack Developer">
-  <meta name="twitter:description" content="Full-stack development, backend systems, client projects and applied AI work.">
-  <meta name="twitter:image" content="https://maryamghanem.netlify.app/assets/og-maryam-ghanem.webp">
-  <meta name="twitter:image:alt" content="Maryam Ghanem, Full-Stack Developer — branded purple 3D artwork">
+  <meta name="twitter:title" content="Maryam Ghanem | Full-Stack Developer">
+  <meta name="twitter:description" content="Laravel-focused Full-Stack Developer building backend systems, APIs, databases, and complete web applications.">
+  <meta name="twitter:image" content="https://portfolio-one-roan-83xgqza1ky.vercel.app/assets/og-maryam-ghanem.webp">
+  <meta name="twitter:image:alt" content="Maryam Ghanem, Full-Stack Developer">
+
+  <title>Maryam Ghanem | Full-Stack Developer</title>
 
   <script>
     document.documentElement.classList.add('js');
     try {
       const savedTheme = localStorage.getItem('mg-theme');
       const systemTheme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      const theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : systemTheme;
-      document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#1d1720" : "#f7f3f0";
+      document.documentElement.dataset.theme = savedTheme || systemTheme;
     } catch {
       // The declared dark theme remains the fallback when storage is unavailable.
     }
@@ -39,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/mg-mark.png">
-  <link rel="stylesheet" href="css/style.css?v=20261203-2">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -48,15 +50,15 @@
 
   <header class="site-header" data-header>
     <div class="container nav-shell">
-      <a class="brand" href="#home" aria-label="MG. Junior Full-Stack Developer — Maryam Ghanem, home">
+      <a class="brand" href="#home" aria-label="Maryam Ghanem, home">
         <span class="brand-mark" aria-hidden="true">MG<span>.</span></span>
-        <span class="brand-role">Junior Full-Stack Developer</span>
+        <span class="brand-role">Full-Stack Developer</span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -67,7 +69,8 @@
           href="https://www.linkedin.com/in/maryam-ghanem-672a5a294"
           target="_blank"
           rel="noopener noreferrer"
-        ><span aria-hidden="true">in</span><span class="visually-hidden">LinkedIn (opens in a new tab)</span></a>
+          aria-label="Maryam Ghanem on LinkedIn (opens in a new tab)"
+        >in</a>
         <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Change color theme">
           <span class="theme-icon" aria-hidden="true"></span>
         </button>
@@ -80,65 +83,98 @@
   </header>
 
   <main id="main">
-    <section class="hero mg-hero" id="home" aria-labelledby="hero-title">
-      <div class="container hero-layout mg-hero-layout">
-        <div class="hero-copy mg-hero-copy">
-          <div class="mg-hero-intro">
-            <p class="mg-eyebrow">Software development / Lebanon</p>
-            <h1 id="hero-title">Maryam Ghanem<span class="mg-name-dot" aria-hidden="true">.</span></h1>
-            <p class="mg-hero-role mg-type-role">
-              <span class="visually-hidden">Junior Full-Stack Developer</span>
-              <span class="mg-type-stage" aria-hidden="true">
-                <span class="mg-type-measure">Junior Full-Stack Developer<span class="mg-type-cursor"></span></span>
-                <span class="mg-type-measure">Full-Stack Developer<span class="mg-type-cursor"></span></span>
-                <span class="mg-type-measure">Backend Developer<span class="mg-type-cursor"></span></span>
-                <span class="mg-type-measure">Laravel Developer<span class="mg-type-cursor"></span></span>
-                <span class="mg-type-measure">Building Intelligent Solutions<span class="mg-type-cursor"></span></span>
-                <span class="mg-type-visible"><span id="mg-type-text">Junior Full-Stack Developer</span><span class="mg-type-cursor"></span></span>
-              </span>
-            </p>
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <p class="hero-name">Maryam Ghanem</p>
+          <h1>Full-Stack Developer focused on Laravel and backend systems.</h1>
+          <p class="hero-lead">
+            I build Laravel applications, APIs, MySQL databases, and the responsive frontend work needed to complete a web product.
+            I have 2+ years of hands-on development experience across projects, internships, client work, and independent products.
+          </p>
+
+          <ul class="hero-stack" aria-label="Primary technologies">
+            <li>Laravel</li>
+            <li>PHP</li>
+            <li>MySQL</li>
+            <li>REST APIs</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">View projects <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="mailto:maryam.ghanem213@gmail.com">Email me <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="mg-hero-details">
-            <p class="hero-lead">I build backend systems, REST APIs and responsive web applications, with hands-on experience in client projects, internships and collaborative development.</p>
-            <ul class="hero-stack mg-stack" aria-label="Primary technologies">
-              <li>Laravel</li><li>React</li><li>TypeScript</li><li>Node.js</li>
-            </ul>
-            <div class="hero-actions mg-hero-actions">
-              <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
-              <a class="button button-secondary" href="assets/documents/maryam-ghanem-cv.pdf" download="Maryam-Ghanem-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
-            </div>
-            <a class="mg-text-link" href="mailto:maryam.ghanem213@gmail.com">Email me <span aria-hidden="true">↗</span></a>
-            <p class="availability"><span aria-hidden="true"></span> Open to software development opportunities and freelance collaboration.</p>
-            <button class="mg-motion-toggle" type="button" id="mg-motion-toggle" hidden>Pause animations</button>
-          </div>
+
+          <p class="availability"><span aria-hidden="true"></span> Open to freelance projects and software development opportunities.</p>
         </div>
-        <div class="mg-hero-art mg-scene" data-mg-hero-art data-mg-3d="hero" aria-hidden="true">
-          <div class="mg-hero-art-inner mg-scene-layer" data-mg-hero-inner>
-            <img class="mg-orbit-image mg-edge-feather" src="assets/hero/mg-orbit.webp" alt="" width="782" height="941" loading="eager" fetchpriority="high" decoding="async">
+
+        <div class="hero-stage reveal" role="img" aria-label="A lightweight interactive diagram connecting Laravel, REST APIs, and MySQL">
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="scene" data-scene aria-hidden="true">
+            <div class="orbit orbit-a"><span class="orbit-node"></span></div>
+            <div class="orbit orbit-b"><span class="orbit-node"></span></div>
+            <div class="orbit orbit-c"></div>
+            <div class="core">
+              <span class="core-label">MG</span>
+              <span class="core-code">{ build }</span>
+            </div>
+            <div class="stack-chip chip-laravel"><small>Framework</small><b>Laravel</b></div>
+            <div class="stack-chip chip-api"><small>Interface</small><b>REST API</b></div>
+            <div class="stack-chip chip-data"><small>Data</small><b>MySQL</b></div>
           </div>
+          <p class="stage-caption"><span>01</span> Laravel, APIs, and relational data are at the center of my recent work.</p>
+        </div>
+      </div>
+
+      <div class="container hero-footer reveal">
+        <div class="social-row">
+          <span>Elsewhere</span>
+          <a href="https://github.com/Maryamghanem64" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/maryam-ghanem-672a5a294" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
       </div>
     </section>
 
-    <section class="section work-section mg-work" id="work" aria-labelledby="work-heading">
+    <section class="section work-section" id="work">
       <div class="container">
         <header class="section-intro work-intro reveal">
           <p class="section-index">01 / Selected work</p>
-          <h2 id="work-heading">Selected engineering work</h2>
-          <p>Client products, internship projects and applied AI prototypes, built across frontend, backend and data workflows.</p>
+          <h2>Recent applications and project work</h2>
+          <p>Laravel products, client development, internship work, and one collaborative NLP research project.</p>
         </header>
 
         <div class="featured-projects">
           <article class="featured-project reveal">
-            <figure class="mg-cover">
-              <div class="mg-cover-frame mg-scene" data-mg-3d="rikaz">
-                <div class="mg-scene-layer">
-                  <img class="mg-edge-feather" src="assets/projects/covers/rikaz-lujain.webp" width="1439" height="810" loading="lazy" decoding="async" alt="Concept artwork with silver jewelry and e-commerce symbols in plum tones">
+            <figure class="project-showcase showcase-rikaz">
+              <div class="showcase-stage">
+                <div class="showcase-browser">
+                  <div class="showcase-browser-bar" aria-hidden="true">
+                    <span class="showcase-dots"><i></i><i></i><i></i></span>
+                    <span class="showcase-browser-label">Rikaz × Lujain</span>
+                  </div>
+                  <img
+                    class="showcase-image"
+                    src="assets/projects/rikaz-lujain.webp"
+                    alt="Arabic Rikaz and Lujain silver jewelry storefront featuring a red gemstone pendant"
+                    width="1265"
+                    height="712"
+                    loading="lazy"
+                    decoding="async"
+                  >
                 </div>
               </div>
-              <figcaption>
-                <span>Concept artwork</span>
-                <a class="mg-evidence-link" href="assets/projects/rikaz-lujain.webp" data-preview data-image="assets/projects/rikaz-lujain.webp" data-caption="Rikaz × Lujain — real storefront screenshot" data-alt="Arabic RTL silver jewelry storefront" aria-label="View real screenshot of Rikaz and Lujain">View real screenshot <span aria-hidden="true">↗</span></a>
+              <figcaption class="showcase-caption">
+                <span>Product screenshot</span>
+                <button
+                  class="showcase-preview"
+                  type="button"
+                  data-preview
+                  data-image="assets/projects/rikaz-lujain.webp"
+                  data-caption="Rikaz × Lujain — Storefront"
+                  aria-label="View image of the Rikaz and Lujain storefront"
+                  hidden
+                >View image <span aria-hidden="true">↗</span></button>
+                <noscript><a class="showcase-preview" href="assets/projects/rikaz-lujain.webp" aria-label="View image of the Rikaz and Lujain storefront">View image <span aria-hidden="true">↗</span></a></noscript>
               </figcaption>
             </figure>
 
@@ -147,7 +183,7 @@
               <p class="project-context">Client project · Full-stack development</p>
               <h3>Rikaz × Lujain</h3>
               <p>
-                I developed an Arabic RTL e-commerce platform for a silver jewelry store, with product catalogs, guest checkout, shared orders and brand-specific administration. The Laravel application also supports order tracking and inventory reservation for individual pieces.
+                I developed the Laravel application behind an Arabic-first silver jewelry store. The work included product and category administration, guest cart and checkout, delivery zones, order tracking, payment-receipt uploads, and inventory reservation for individual jewelry pieces.
               </p>
 
               <dl class="project-facts">
@@ -163,15 +199,36 @@
           </article>
 
           <article class="featured-project project-reversed reveal">
-            <figure class="mg-cover">
-              <div class="mg-cover-frame mg-scene" data-mg-3d="plansi">
-                <div class="mg-scene-layer">
-                  <img class="mg-edge-feather" src="assets/projects/covers/plansi.webp" width="1439" height="810" loading="lazy" decoding="async" alt="Concept artwork with a task board, calendar and productivity symbols">
+            <figure class="project-showcase showcase-plansi">
+              <div class="showcase-stage">
+                <div class="showcase-browser">
+                  <div class="showcase-browser-bar" aria-hidden="true">
+                    <span class="showcase-dots"><i></i><i></i><i></i></span>
+                    <span class="showcase-browser-label">PLANSI</span>
+                  </div>
+                  <img
+                    class="showcase-image"
+                    src="assets/projects/plansi.webp"
+                    alt="PLANSI demo dashboard showing task status, priorities, deadlines, completion progress, and recent tasks"
+                    width="1440"
+                    height="906"
+                    loading="lazy"
+                    decoding="async"
+                  >
                 </div>
               </div>
-              <figcaption>
-                <span>Concept artwork</span>
-                <a class="mg-evidence-link" href="assets/projects/plansi.webp" data-preview data-image="assets/projects/plansi.webp" data-caption="PLANSI — real task dashboard screenshot" data-alt="PLANSI dashboard showing task priorities and progress" aria-label="View real screenshot of PLANSI">View real screenshot <span aria-hidden="true">↗</span></a>
+              <figcaption class="showcase-caption">
+                <span>Product screenshot</span>
+                <button
+                  class="showcase-preview"
+                  type="button"
+                  data-preview
+                  data-image="assets/projects/plansi.webp"
+                  data-caption="PLANSI — Task dashboard"
+                  aria-label="View image of the PLANSI task dashboard"
+                  hidden
+                >View image <span aria-hidden="true">↗</span></button>
+                <noscript><a class="showcase-preview" href="assets/projects/plansi.webp" aria-label="View image of the PLANSI task dashboard">View image <span aria-hidden="true">↗</span></a></noscript>
               </figcaption>
             </figure>
 
@@ -180,7 +237,7 @@
               <p class="project-context">Independent product · Full-stack development</p>
               <h3>PLANSI</h3>
               <p>
-                I built PLANSI, a Laravel productivity application with task management, priorities, deadlines, progress states, filtering and automated tests.
+                I built PLANSI to manage tasks without turning the dashboard into a complicated project-management tool. It includes authentication, categories, priorities, deadlines, progress states, filtering, sorting, and responsive task workflows.
               </p>
 
               <dl class="project-facts">
@@ -197,40 +254,30 @@
 
         <div class="additional-work">
           <header class="additional-work-heading reveal">
-            <h3 class="section-index">More project work</h3>
+            <p class="section-index">More project work</p>
+            <p>Additional engineering projects covering appointment systems, Arabic language processing, and API-driven applications.</p>
           </header>
 
           <div class="engineering-grid">
             <article class="engineering-card reveal">
-              <figure class="mg-cover">
-                <div class="mg-cover-frame mg-scene" data-mg-3d="schedora">
-                  <div class="mg-scene-layer">
-                    <img class="mg-edge-feather" src="assets/projects/covers/schedora.webp" width="1439" height="810" loading="lazy" decoding="async" alt="Concept artwork of a calendar and appointment confirmation symbols">
-                  </div>
+              <div class="engineering-visual showcase-schedora">
+                <span class="engineering-visual-label">System workflow</span>
+                <div class="workflow-diagram" role="img" aria-label="Client booking proceeds through schedule validation and the Laravel booking system to confirmation.">
+                  <span class="workflow-node">Client booking</span>
+                  <span class="workflow-arrow" aria-hidden="true">↓</span>
+                  <span class="workflow-node">Schedule validation</span>
+                  <span class="workflow-arrow" aria-hidden="true">↓</span>
+                  <span class="workflow-node workflow-core">Laravel booking system</span>
+                  <span class="workflow-arrow" aria-hidden="true">↓</span>
+                  <span class="workflow-node">Confirmation</span>
                 </div>
-                <figcaption>Concept artwork</figcaption>
-              </figure>
+              </div>
               <div class="engineering-copy">
                 <p class="project-number">03</p>
-                <p class="project-context">Cheayto Coaching · Internship project</p>
+                <p class="project-context">Internship project · Full-stack development</p>
                 <h3>Schedora</h3>
-                <p>A Laravel appointment booking system with provider availability, scheduling, authentication, role-based access and dashboards. It also supports email notifications, reviews and Stripe test payments.</p>
-                <p class="engineering-stack">Laravel · MySQL · Blade · RBAC</p>
-                <details class="mg-project-details">
-                  <summary>Booking workflow</summary>
-                  <div class="engineering-visual showcase-schedora">
-                    <span class="engineering-visual-label">System workflow</span>
-                    <div class="workflow-diagram" role="img" aria-label="Client booking proceeds through schedule validation and the Laravel booking system to confirmation.">
-                      <span class="workflow-node">Client booking</span>
-                      <span class="workflow-arrow" aria-hidden="true">↓</span>
-                      <span class="workflow-node">Schedule validation</span>
-                      <span class="workflow-arrow" aria-hidden="true">↓</span>
-                      <span class="workflow-node workflow-core">Laravel booking system</span>
-                      <span class="workflow-arrow" aria-hidden="true">↓</span>
-                      <span class="workflow-node">Confirmation</span>
-                    </div>
-                  </div>
-                </details>
+                <p>A Laravel appointment system for admins, service providers, and clients. It covers booking, provider schedules, working hours, holidays, Stripe test payments, email notifications, reviews, dashboards, and role-based access.</p>
+                <p class="engineering-stack">Laravel 10 · MySQL · Blade · Stripe · RBAC</p>
                 <div class="project-links">
                   <a href="https://github.com/Maryamghanem64/apointment-system" target="_blank" rel="noopener noreferrer">Repository ↗</a>
                 </div>
@@ -238,35 +285,24 @@
             </article>
 
             <article class="engineering-card reveal">
-              <figure class="mg-cover">
-                <div class="mg-cover-frame mg-scene" data-mg-3d="arabic-nlp">
-                  <div class="mg-scene-layer">
-                    <img class="mg-edge-feather" src="assets/projects/covers/arabic-nlp.webp" width="1439" height="810" loading="lazy" decoding="async" alt="Concept artwork of Arabic letters and a connected neural representation">
-                  </div>
+              <div class="engineering-visual showcase-nlp">
+                <span class="engineering-visual-label">Processing workflow</span>
+                <div class="workflow-diagram" role="img" aria-label="Arabic text passes through NLP analyzers, followed by output comparison and a fusion result.">
+                  <span class="workflow-node">Arabic text</span>
+                  <span class="workflow-arrow" aria-hidden="true">↓</span>
+                  <span class="workflow-node workflow-core">NLP analyzers</span>
+                  <span class="workflow-arrow" aria-hidden="true">↓</span>
+                  <span class="workflow-node">Output comparison</span>
+                  <span class="workflow-arrow" aria-hidden="true">↓</span>
+                  <span class="workflow-node">Fusion result</span>
                 </div>
-                <figcaption>Concept artwork</figcaption>
-              </figure>
+              </div>
               <div class="engineering-copy">
                 <p class="project-number">04</p>
-                <p class="project-context">Collaborative university project</p>
+                <p class="project-context">Collaborative university project · Full-stack contribution</p>
                 <h3>Arabic NLP Comparative Platform</h3>
-                <p>A research workbench for comparing Arabic language analyzers, normalizing their outputs and examining agreement and conflicts.</p>
-                <p class="engineering-stack">Python · FastAPI · Vue.js · Arabic NLP</p>
-                <details class="mg-project-details">
-                  <summary>Processing workflow</summary>
-                  <div class="engineering-visual showcase-nlp">
-                    <span class="engineering-visual-label">Processing workflow</span>
-                    <div class="workflow-diagram" role="img" aria-label="Arabic text passes through NLP analyzers, followed by output comparison and a fusion result.">
-                      <span class="workflow-node">Arabic text</span>
-                      <span class="workflow-arrow" aria-hidden="true">↓</span>
-                      <span class="workflow-node workflow-core">NLP analyzers</span>
-                      <span class="workflow-arrow" aria-hidden="true">↓</span>
-                      <span class="workflow-node">Output comparison</span>
-                      <span class="workflow-arrow" aria-hidden="true">↓</span>
-                      <span class="workflow-node">Fusion result</span>
-                    </div>
-                  </div>
-                </details>
+                <p>A research workbench for running multiple Arabic NLP analyzers, normalizing their output, comparing agreement and conflicts, and producing an auditable feature-specific fusion result. This project supports my main web-development work rather than replacing it as a specialization.</p>
+                <p class="engineering-stack">FastAPI · Vue 3 · Python · Arabic NLP</p>
                 <div class="project-links">
                   <a href="https://github.com/Maryamghanem64/arabic-nlp-platform" target="_blank" rel="noopener noreferrer">Repository ↗</a>
                 </div>
@@ -274,85 +310,26 @@
             </article>
 
             <article class="engineering-card reveal">
-              <figure class="mg-cover">
-                <div class="mg-cover-frame mg-scene" data-mg-3d="smart-meeting-room">
-                  <div class="mg-scene-layer">
-                    <img class="mg-edge-feather" src="assets/projects/covers/smart-meeting-room.webp" width="1439" height="810" loading="lazy" decoding="async" alt="Concept artwork of a meeting room and scheduling symbols">
-                  </div>
+              <div class="engineering-visual showcase-meeting">
+                <span class="engineering-visual-label">System architecture</span>
+                <div class="workflow-diagram" role="img" aria-label="The React interface communicates with the Laravel REST API, which reads and writes data in MySQL.">
+                  <span class="workflow-node">React interface</span>
+                  <span class="workflow-arrow" aria-hidden="true">↕</span>
+                  <span class="workflow-node workflow-core">Laravel REST API</span>
+                  <span class="workflow-arrow" aria-hidden="true">↕</span>
+                  <span class="workflow-node">MySQL database</span>
                 </div>
-                <figcaption>Concept artwork</figcaption>
-              </figure>
+              </div>
               <div class="engineering-copy">
                 <p class="project-number">05</p>
-                <p class="project-context">IDS · Internship project</p>
+                <p class="project-context">Earlier internship work · Full-stack development</p>
                 <h3>Smart Meeting Room</h3>
-                <p>An API-driven meeting room application with reservations, attendance, authentication and access control, built with a Laravel backend and React interface.</p>
+                <p>Earlier work across a Laravel API and React interface for authentication, room booking, meeting workflows, administration, and minutes management. The project helped establish my experience with API-driven frontend and backend development.</p>
                 <p class="engineering-stack">Laravel · React · MySQL · REST APIs</p>
-                <details class="mg-project-details">
-                  <summary>System architecture</summary>
-                  <div class="engineering-visual showcase-meeting">
-                    <span class="engineering-visual-label">System architecture</span>
-                    <div class="workflow-diagram" role="img" aria-label="The React interface communicates with the Laravel REST API, which reads and writes data in MySQL.">
-                      <span class="workflow-node">React interface</span>
-                      <span class="workflow-arrow" aria-hidden="true">↕</span>
-                      <span class="workflow-node workflow-core">Laravel REST API</span>
-                      <span class="workflow-arrow" aria-hidden="true">↕</span>
-                      <span class="workflow-node">MySQL database</span>
-                    </div>
-                  </div>
-                </details>
                 <div class="project-links">
                   <a href="https://github.com/Maryamghanem64/meeting_room" target="_blank" rel="noopener noreferrer">Backend ↗</a>
                   <a href="https://github.com/Maryamghanem64/rooma-meeting-room" target="_blank" rel="noopener noreferrer">Frontend ↗</a>
                 </div>
-              </div>
-            </article>
-
-            <article class="engineering-card reveal" id="project-predictai">
-              <figure class="mg-cover">
-                <div class="mg-cover-frame mg-scene" data-mg-3d="predictai">
-                  <div class="mg-scene-layer">
-                    <img class="mg-edge-feather" src="assets/projects/covers/predictai.svg" width="1440" height="810" loading="lazy" decoding="async" alt="Concept illustration of educational analytics, a graduation cap and connected data points">
-                  </div>
-                </div>
-                <figcaption>Concept artwork</figcaption>
-              </figure>
-              <div class="engineering-copy">
-                <p class="project-number">06</p>
-                <p class="project-context">SHIRAA 2026 · Medad AI · Collaborative prototype</p>
-                <h3>PredictAI</h3>
-                <p>Co-developed an educational early warning prototype to help counselors identify students who may need academic support through machine-learning risk estimates and an interactive dashboard.</p>
-                <p class="engineering-stack">Python · Pandas · Scikit-learn · Streamlit</p>
-                <details class="mg-project-details">
-                  <summary>Prototype scope</summary>
-                  <p>Student data → model-based risk estimate → counselor-facing dashboard. Designed for counselors to review risk estimates alongside other information.</p>
-                </details>
-                <div class="project-links">
-                  <a href="https://github.com/Maryamghanem64/ai-failure-predictor" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-                  <span class="mg-status">Live demo unavailable to verify</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="engineering-card reveal" id="project-lead">
-              <figure class="mg-cover">
-                <div class="mg-cover-frame mg-scene" data-mg-3d="lead">
-                  <div class="mg-scene-layer">
-                    <img class="mg-edge-feather" src="assets/projects/covers/lead.svg" width="1440" height="810" loading="lazy" decoding="async" alt="Concept illustration of lead intake, qualification and management workflow">
-                  </div>
-                </div>
-                <figcaption>Concept artwork</figcaption>
-              </figure>
-              <div class="engineering-copy">
-                <p class="project-number">07</p>
-                <p class="project-context">Applied AI project</p>
-                <h3>LEAD</h3>
-                <span class="mg-wip">In progress</span>
-                <p>AI-assisted lead qualification platform with structured intake, scoring, summaries and management workflows.</p>
-                <details class="mg-project-details">
-                  <summary>Planned scope</summary>
-                  <p>Structured intake → qualification scoring → summary → management workflow.</p>
-                </details>
               </div>
             </article>
           </div>
@@ -360,101 +337,36 @@
       </div>
     </section>
 
-    <section class="section experience-section" id="experience" aria-labelledby="experience-heading">
+    <section class="section experience-section" id="experience">
       <div class="container experience-layout">
         <header class="section-intro reveal">
           <p class="section-index">02 / Experience</p>
-          <h2 id="experience-heading">Professional experience</h2>
-          <p>Internships, client development and collaborative software delivery.</p>
+          <h2>Hands-on development across projects, internships, and client work</h2>
         </header>
+
         <div class="timeline">
           <article class="timeline-item reveal">
-            <p class="mg-date">2026 – Present</p>
+            <time datetime="2024">2024</time>
             <div>
-              <h3>Software Development Intern</h3>
-              <p class="mg-employer">Libanux</p>
-              <p>Working with TypeScript, Node.js and React in ongoing software development workflows.</p>
+              <h3>Software development foundations</h3>
+              <p>Worked with PHP, SQL, relational databases, and full-stack university projects while building the foundations for Laravel application development.</p>
             </div>
           </article>
-          <article class="timeline-item reveal">
-            <p class="mg-date">2026 – Present</p>
-            <div>
-              <h3>Web Developer</h3>
-              <p class="mg-employer">DEPLOYY</p>
-              <p>Develop client-facing e-commerce platforms and responsive websites using Laravel, PHP, MySQL and JavaScript. Contribute to UI integration, backend functionality and debugging.</p>
-            </div>
-          </article>
-          <article class="timeline-item reveal">
-            <p class="mg-date"><time datetime="2026-02">Feb</time> – <time datetime="2026-04">Apr 2026</time></p>
-            <div>
-              <h3>Full-Stack Developer Intern</h3>
-              <p class="mg-employer">Cheayto Coaching</p>
-              <p>Developed Schedora, a Laravel/MySQL booking platform with appointment scheduling, provider availability, authentication, role-based access control and dashboards.</p>
-            </div>
-          </article>
-          <article class="timeline-item reveal">
-            <p class="mg-date"><time datetime="2025-07">Jul</time> – <time datetime="2025-09">Sep 2025</time></p>
-            <div>
-              <h3>Full-Stack Developer Intern</h3>
-              <p class="mg-employer">IDS</p>
-              <p>Developed Smart Meeting Room functionality using Laravel, React and MySQL, including REST APIs, reservations, attendance and access control.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section skills-section" id="skills" aria-labelledby="skills-heading">
-      <div class="container skills-layout">
-        <header class="section-intro reveal">
-          <p class="section-index">03 / Skills</p>
-          <h2 id="skills-heading">Technical toolkit</h2>
-          <p>Technologies used in practical software projects and current development workflows.</p>
-        </header>
-        <div class="skill-groups">
-          <article class="skill-group reveal">
-            <h3>Backend</h3>
-            <p>PHP · Laravel · Node.js · Python · FastAPI · REST APIs · Authentication · RBAC</p>
+          <article class="timeline-item reveal">
+            <time datetime="2025">2025</time>
+            <div>
+              <h3>Laravel and full-stack web applications</h3>
+              <p>Built Smart Meeting Room with Laravel REST APIs, MySQL, and React, and continued developing authentication, CRUD, and database-driven application workflows.</p>
+            </div>
           </article>
-          <article class="skill-group reveal">
-            <h3>Frontend</h3>
-            <p>JavaScript · TypeScript · React · Vue.js · HTML · CSS · Tailwind CSS · Blade</p>
-          </article>
-          <article class="skill-group reveal">
-            <h3>Databases</h3>
-            <p>MySQL · PostgreSQL · SQL</p>
-          </article>
-          <article class="skill-group reveal">
-            <h3>Tools &amp; practices</h3>
-            <p>Git · GitHub · Docker (working knowledge) · Testing · Debugging</p>
-          </article>
-          <article class="skill-group reveal">
-            <h3>Applied ML project experience</h3>
-            <p>Python · Pandas · Scikit-learn · Streamlit</p>
-          </article>
-          <article class="skill-group reveal">
-            <h3>Currently learning</h3>
-            <p class="mg-learning-label">Astro</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section mg-education" id="education" aria-labelledby="education-heading">
-      <div class="container">
-        <header class="section-intro reveal">
-          <p class="section-index">04 / Education</p>
-          <h2 id="education-heading">Education &amp; languages</h2>
-        </header>
-        <div class="mg-education-grid">
-          <article class="mg-education-card reveal">
-            <p class="mg-date">2023 – 2026</p>
-            <h3>Lebanese University — Faculty of Technology</h3>
-            <p>B.Sc. in Computer Network &amp; Communication Engineering</p>
-          </article>
-          <article class="mg-education-card reveal">
-            <h3>Languages</h3>
-            <ul><li>Arabic — Native</li><li>French — Professional</li><li>English — Working Proficiency</li></ul>
+          <article class="timeline-item reveal">
+            <time datetime="2026">2026</time>
+            <div>
+              <h3>Product, client, and collaborative development</h3>
+              <p>Built PLANSI, delivered the Rikaz × Lujain store, developed Schedora, and contributed to the collaborative Arabic NLP comparison platform.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -463,30 +375,30 @@
     <section class="section services-section" id="services">
       <div class="container services-layout">
         <header class="section-intro reveal">
-          <p class="section-index">05 / Services</p>
+          <p class="section-index">03 / Services</p>
           <h2>Development work I can help with</h2>
         </header>
 
         <div class="services-list">
           <article class="service-item reveal">
             <span>01</span>
-            <h3>Laravel applications</h3>
-            <p>Authentication, business logic and database-driven features.</p>
+            <h3>Laravel Development</h3>
+            <p>Laravel applications, authentication, business logic, dashboards, and APIs.</p>
           </article>
           <article class="service-item reveal">
             <span>02</span>
-            <h3>Backend &amp; APIs</h3>
-            <p>REST endpoints and integrations.</p>
+            <h3>Backend & APIs</h3>
+            <p>REST APIs, backend workflows, integrations, and database-driven functionality.</p>
           </article>
           <article class="service-item reveal">
             <span>03</span>
-            <h3>Full-stack web development</h3>
-            <p>Responsive interfaces and backend integration.</p>
+            <h3>Full-Stack Web Applications</h3>
+            <p>Responsive applications covering frontend, backend, and database integration.</p>
           </article>
           <article class="service-item reveal">
             <span>04</span>
-            <h3>Existing product development</h3>
-            <p>Debugging, feature work and improvements.</p>
+            <h3>Existing Project Development</h3>
+            <p>Feature work, debugging, responsive improvements, and application refinement.</p>
           </article>
         </div>
       </div>
@@ -495,13 +407,52 @@
     <section class="section about-section" id="about">
       <div class="container about-layout">
         <header class="section-intro reveal">
-          <p class="section-index">06 / About</p>
-          <h2>From business logic to the interface people use.</h2>
+          <p class="section-index">04 / About</p>
+          <h2>Backend-focused, with the frontend experience to finish the application</h2>
         </header>
 
         <div class="about-copy reveal">
-          <p class="about-lead">I’m a junior full-stack developer based in Lebanon with experience building e-commerce platforms, booking systems, REST APIs and responsive web applications. My background combines Laravel and database-driven development with React, TypeScript and Node.js.</p>
-          <p>I enjoy working through the structure behind a feature, from data relationships and validation to API behavior and frontend integration. I’m continuing to strengthen testing, debugging and collaborative development through practical software projects.</p>
+          <p class="about-lead">
+            I’m a Full-Stack Developer from Lebanon. Most of my recent work uses Laravel, PHP, MySQL, and Blade or Tailwind on the frontend.
+          </p>
+          <p>
+            I like working through the structure behind a feature: the database relationships, validation, business rules, API or controller logic, and the interface people use to complete the task.
+          </p>
+          <p>
+            My experience comes from independent products, internships, university software projects, collaborative work, and a client e-commerce application. I’m continuing to improve how I test, organize, and document the systems I build.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills">
+      <div class="container skills-layout">
+        <header class="section-intro reveal">
+          <p class="section-index">05 / Skills</p>
+          <h2>Tools used in current and recent projects</h2>
+        </header>
+
+        <div class="skill-groups">
+          <article class="skill-group reveal">
+            <h3>Backend</h3>
+            <p>Laravel · PHP · REST APIs · Authentication · MVC · RBAC</p>
+          </article>
+          <article class="skill-group reveal">
+            <h3>Database</h3>
+            <p>MySQL · SQL · Relational modeling · Migrations · Validation</p>
+          </article>
+          <article class="skill-group reveal">
+            <h3>Frontend</h3>
+            <p>HTML · CSS · JavaScript · Blade · Tailwind CSS · Bootstrap · Responsive design</p>
+          </article>
+          <article class="skill-group reveal">
+            <h3>Tools</h3>
+            <p>Git · GitHub · Vite · Railway · Vercel · Postman</p>
+          </article>
+          <article class="skill-group reveal">
+            <h3>Additional project experience</h3>
+            <p>Python · FastAPI · Vue 3 · React · Arabic NLP integration</p>
+          </article>
         </div>
       </div>
     </section>
@@ -522,8 +473,8 @@
     <section class="section contact-section" id="contact">
       <div class="container contact-layout">
         <header class="section-intro reveal">
-          <p class="section-index">07 / Contact</p>
-          <h2>Let’s connect</h2>
+          <p class="section-index">06 / Contact</p>
+          <h2>Contact Maryam</h2>
           <p>Available for freelance collaboration and software development opportunities.</p>
         </header>
 
@@ -543,9 +494,6 @@
             <strong>Maryamghanem64</strong>
             <i aria-hidden="true">↗</i>
           </a>
-          <a href="assets/documents/maryam-ghanem-cv.pdf" download="Maryam-Ghanem-CV.pdf">
-            <span>Resume</span><strong>Download CV (PDF)</strong><i aria-hidden="true">↓</i>
-          </a>
         </div>
       </div>
     </section>
@@ -559,6 +507,7 @@
     </div>
   </footer>
 
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <dialog id="project-image-dialog" class="project-image-dialog" aria-label="Project screenshot preview" aria-describedby="project-dialog-caption">
     <div class="project-dialog-content">
       <div class="project-dialog-header">
@@ -569,47 +518,6 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=20261203-1" defer></script>
-  <script type="module">
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const startMG = () => {
-      if (motion.matches) {
-        motion.addEventListener('change', deferMG, { once: true });
-        return;
-      }
-      if (!('IntersectionObserver' in window)) return;
-      // Use the renderer's own context so software-only devices can skip loading Three.js.
-      const canvas = document.createElement('canvas');
-      const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'default' });
-      if (!context) return;
-      const release = () => context.getExtension('WEBGL_lose_context')?.loseContext();
-      let name = '';
-      try {
-        const info = context.getExtension('WEBGL_debug_renderer_info');
-        if (info) name = String(context.getParameter(info.UNMASKED_RENDERER_WEBGL));
-      } catch (_) { /* Unknown renderers are evaluated by frame cost. */ }
-      if (/swiftshader|llvmpipe|softpipe|software|warp|basic render driver/i.test(name)) {
-        release();
-        return;
-      }
-      import('./js/mg-real-3d.js').then(({ start }) => {
-        if (motion.matches) {
-          release();
-          motion.addEventListener('change', deferMG, { once: true });
-        } else {
-          start(canvas, context);
-        }
-      }).catch(e => {
-        release();
-        console.warn('[MG 3D] fallback:', e);
-      });
-    };
-    const deferMG = () => {
-      if ('requestIdleCallback' in window) requestIdleCallback(startMG, { timeout: 1800 });
-      else setTimeout(startMG, 250);
-    };
-    if (document.readyState === 'complete') deferMG();
-    else window.addEventListener('load', deferMG, { once: true });
-  </script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
