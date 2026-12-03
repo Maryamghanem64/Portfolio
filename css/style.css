@@ -1436,13 +1436,13 @@ html:has(.project-image-dialog[open]) {
 }
 
 /* Motion */
-.js .reveal {
+.js .reveal:not(.skill-group, .timeline-item) {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
 }
 
-.js .reveal.visible {
+.js .reveal:not(.skill-group, .timeline-item).visible {
   opacity: 1;
   transform: none;
 }
@@ -1541,7 +1541,7 @@ html:has(.project-image-dialog[open]) {
     transform: translateY(-10px);
     background: color-mix(in srgb, var(--bg) 97%, transparent);
     backdrop-filter: blur(22px);
-    transition: visibility 0.22s ease, opacity 0.22s ease, transform 0.22s var(--ease);
+    transition: opacity 0.22s ease, transform 0.22s var(--ease);
   }
 
   .site-nav.open {
@@ -1724,7 +1724,7 @@ html:has(.project-image-dialog[open]) {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
   }
 
   .js .reveal {
@@ -1736,3 +1736,513 @@ html:has(.project-image-dialog[open]) {
     transform: none !important;
   }
 }
+
+/* MG v3 — cinematic hero and project artwork */
+.mg-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(820px, 100svh);
+  padding: calc(var(--header-height) + 3rem) 0 4rem;
+  background: radial-gradient(ellipse at 76% 45%, rgba(94,43,105,.20), transparent 52%);
+}
+.mg-hero .mg-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 64px);
+}
+.mg-hero-copy { min-width: 0; position: relative; z-index: 1; }
+.mg-eyebrow {
+  margin: 0 0 1.3rem;
+  font: 500 .72rem/1.5 "IBM Plex Mono", monospace;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--lavender);
+}
+.mg-hero .mg-hero-copy h1 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(3.35rem, 6.1vw, 6.35rem);
+  font-weight: 600;
+  line-height: .94;
+  letter-spacing: -.065em;
+  color: var(--text);
+}
+.mg-name-dot { color: var(--lavender); }
+.mg-hero-role {
+  margin: 1.15rem 0 .8rem;
+  color: var(--lavender);
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.mg-hero .hero-lead {
+  max-width: 50ch;
+  margin: 0 0 1.35rem;
+  color: var(--muted-strong);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.7;
+}
+.mg-hero .mg-stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 0 0 1.55rem;
+  padding: 0;
+}
+.mg-hero .mg-stack li {
+  padding: .35rem .68rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--muted-strong);
+  background: transparent;
+  font: 400 .72rem/1.5 "IBM Plex Mono", monospace;
+}
+.mg-hero .mg-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 .5rem; }
+.mg-text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--lavender); font-size: .9rem; }
+.mg-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mg-hero .availability { margin-top: 1rem; max-width: 48ch; color: var(--muted); }
+/* Real CSS 3D diagram fallback: keep original .hero-stage and .scene styles. */
+.mg-hero-art > .hero-stage { width: 100%; min-height: 0; }
+
+/* Artwork: no white browser bar, no crop of the main subject. */
+.mg-cover { margin: 0; min-width: 0; width: 100%; }
+.mg-cover figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  padding: .45rem .15rem 0;
+  color: var(--muted);
+  font: 400 .7rem/1.5 "IBM Plex Mono", monospace;
+}
+.mg-evidence-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--lavender);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mg-work .featured-projects { gap: clamp(3.5rem, 8vw, 6rem); }
+.mg-work .featured-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.mg-work .featured-project.project-reversed { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
+.mg-work .project-reversed > .mg-cover { grid-row: 1; grid-column: 2; }
+.mg-work .project-reversed > .project-copy { grid-row: 1; grid-column: 1; }
+.mg-work .engineering-grid {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: clamp(14px, 2vw, 24px);
+  align-items: stretch;
+}
+.mg-work .engineering-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.mg-work .engineering-grid > .engineering-card:nth-last-child(-n+2) { grid-column: span 3; }
+.mg-work .engineering-card .mg-cover figcaption { padding: .65rem 1.15rem 0; }
+.mg-work .engineering-copy { display: flex; flex-direction: column; flex: 1; gap: .65rem; padding: 1.2rem; }
+.mg-work .engineering-copy h3 { margin: 0; font-size: clamp(1.2rem,2vw,1.45rem); line-height: 1.25; }
+.mg-work .engineering-copy p { margin: 0; }
+.mg-work .engineering-copy .project-links { margin-top: auto; padding-top: .55rem; flex-wrap: wrap; }
+.mg-work .engineering-card .project-context { color: var(--lavender); font-size: .69rem; line-height: 1.5; }
+.mg-work .engineering-stack { color: var(--muted-strong); font: 400 .75rem/1.7 "IBM Plex Mono",monospace; }
+.mg-project-details { border-top: 1px solid var(--line); margin-top: .25rem; padding-top: .55rem; }
+.mg-project-details summary { color: var(--lavender); cursor: pointer; min-height: 44px; display: list-item; padding: .7rem 0; }
+.mg-project-details .engineering-visual { min-height: 0; border: 1px solid var(--line); border-radius: 7px; margin: .25rem 0 .65rem; padding: .9rem; }
+.mg-status { color: var(--muted); font: 400 .73rem/1.6 "IBM Plex Mono", monospace; }
+.mg-wip { display: inline-block; width: fit-content; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--lavender); padding: .2rem .5rem; font: 500 .7rem/1.4 "IBM Plex Mono",monospace; }
+.mg-education-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.25rem; margin-top: 2rem; }
+.mg-education-card { padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.mg-education-card h3 { margin: 0 0 .7rem; line-height: 1.35; }
+.mg-education-card p { margin: .35rem 0; color: var(--muted-strong); }
+.mg-education-card ul { margin: 0; padding-left: 1.1rem; color: var(--muted-strong); }
+.mg-learning-label { color: var(--lavender); }
+@media (max-width: 980px) {
+  .mg-work .engineering-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .mg-work .engineering-grid > .engineering-card, .mg-work .engineering-grid > .engineering-card:nth-last-child(-n+2) { grid-column: auto; }
+}
+@media (max-width: 900px) {
+  .mg-hero { min-height: auto; padding-top: calc(var(--header-height) + 3rem); }
+  .mg-hero .mg-hero-layout, .mg-work .featured-project, .mg-work .featured-project.project-reversed { grid-template-columns: minmax(0,1fr); }
+  .mg-work .project-reversed > .mg-cover, .mg-work .project-reversed > .project-copy { grid-column: auto; grid-row: auto; }
+  .mg-work .featured-project > .mg-cover { order: 0; }
+  .mg-work .featured-project > .project-copy { order: 1; }
+}
+@media (max-width: 640px) {
+  .mg-hero .mg-hero-copy h1 { font-size: clamp(2.7rem, 12vw, 4.5rem); }
+  .mg-hero .mg-hero-actions > .button { flex: 1 1 auto; width: auto; padding-inline: .85rem; }
+  .mg-work .engineering-grid, .mg-education-grid { grid-template-columns: minmax(0,1fr); }
+  .mg-work .engineering-grid > .engineering-card { grid-column: auto; }
+}
+
+.mg-date, .timeline-item .mg-date {
+  margin: 0;
+  color: var(--lavender);
+  font: 500 .75rem/1.6 "IBM Plex Mono", monospace;
+  white-space: normal;
+}
+.timeline-item .mg-employer { margin: .2rem 0 .65rem; color: var(--lavender); font-weight: 600; }
+.mg-education-card .mg-date { margin: 0 0 .7rem; color: var(--lavender); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mg-hero .mg-stack li::after { content: none; }
+.mg-hero .mg-hero-actions { flex-direction: row; }
+.mg-hero .mg-text-link { gap: .25rem; }
+.mg-work .engineering-copy .engineering-stack { padding-top: 0; }
+.mg-work .engineering-card { overflow: visible; }
+.mg-work .additional-work-heading { display: block; }
+.timeline-item .mg-date time { font: inherit; }
+.skill-group .mg-learning-label { color: var(--lavender); }
+
+@media (max-width: 860px) {
+  .js .site-header:has(.site-nav.open) { height: var(--header-height); }
+  .site-nav.open { overflow-y: auto; height: calc(100dvh - var(--header-height)); justify-content: safe center; }
+  html:not(.js) .site-header { position: static; height: auto; border-color: var(--line); }
+  html:not(.js) .site-nav {
+    position: static;
+    min-height: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .25rem .75rem;
+    padding: .5rem 0;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    background: none;
+    backdrop-filter: none;
+  }
+  html:not(.js) .site-nav a { min-height: 32px; font-size: .86rem; letter-spacing: normal; }
+  html:not(.js) .mg-hero { padding-top: 3rem; }
+}
+
+html:not(.js) .theme-toggle,
+html:not(.js) .menu-toggle { display: none; }
+
+@media (max-width: 860px) {
+  html:not(.js) .nav-actions { display: none; }
+}
+
+/* =========================================================
+   MG v4 — immersive scenes, typography and motion
+   ========================================================= */
+.mg-type-role { min-width: 0; }
+.mg-type-stage { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; }
+.mg-type-stage > span { grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; }
+.mg-type-measure { visibility: hidden; pointer-events: none; }
+.mg-type-visible { position: relative; }
+.mg-type-cursor {
+  display: inline-block; width: .075em; min-width: 2px; height: .9em;
+  vertical-align: -.06em; margin-inline-start: .12em;
+  background: currentColor; opacity: 0;
+}
+html.mg-motion-ready:not(.mg-motion-paused) .mg-type-visible .mg-type-cursor {
+  opacity: 1; animation: mg-caret 1.05s step-end infinite;
+}
+@keyframes mg-caret { 0%, 45% { opacity: 1; } 46%, 100% { opacity: 0; } }
+.mg-motion-toggle {
+  color: var(--muted-strong, currentColor); background: transparent;
+  border: 1px solid var(--line-strong, currentColor); border-radius: 5px;
+  padding: .35rem .65rem; margin-top: .35rem; min-height: 44px;
+  font: 400 .72rem/1.5 "IBM Plex Mono", monospace; cursor: pointer;
+}
+.mg-motion-toggle[hidden] { display: none !important; }
+.mg-motion-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.mg-motion-toggle:disabled { cursor: default; }
+
+.mg-hero {
+  position: relative; isolation: isolate;
+  min-height: min(760px, 92svh);
+  background: radial-gradient(ellipse at 79% 46%, rgba(117,54,136,.19), transparent 56%);
+  padding-bottom: clamp(2rem,5vw,4rem);
+}
+.mg-hero .mg-hero-layout {
+  grid-template-columns: minmax(0, .96fr) minmax(0,1.04fr);
+  align-items: center; gap: clamp(12px,3vw,44px);
+}
+.mg-hero .mg-hero-copy { position: relative; z-index: 2; }
+.mg-hero-intro, .mg-hero-details { display: contents; }
+.mg-hero-art.mg-scene {
+  width: 100%; max-width: none; min-width: 0;
+  aspect-ratio: 1 / 1; min-height: 0;
+  border: 0; border-radius: 0; box-shadow: none;
+  overflow: visible; background: transparent;
+  transform: none;
+}
+.mg-scene {
+  position: relative; isolation: isolate; display: grid;
+  place-items: center; min-width: 0; perspective: 1000px;
+  --mg-rx: 0deg; --mg-ry: 0deg; --mg-x: 0px; --mg-y: 0px;
+}
+.mg-scene::before, .mg-scene::after {
+  content: ""; position: absolute; pointer-events: none; z-index: 0;
+}
+/* Soft ambient lighting, not a rectangular panel. */
+.mg-scene::before {
+  inset: 4% 2%;
+  background: radial-gradient(ellipse at 52% 52%, rgba(120,52,143,.28) 0%, rgba(104,43,126,.12) 42%, transparent 74%);
+  opacity: .82;
+}
+.mg-scene::after {
+  inset: auto 10% 6%; height: 22%;
+  background: radial-gradient(ellipse, rgba(168,103,196,.16), transparent 70%);
+  opacity: .7;
+}
+.mg-scene-layer, .mg-hero-art .mg-hero-art-inner.mg-scene-layer {
+  position: relative; z-index: 1; display: grid; place-items: center;
+  width: 100%; height: 100%; min-width: 0;
+  transform-origin: center;
+  transform: translate3d(var(--mg-x),var(--mg-y),0) rotateX(var(--mg-rx)) rotateY(var(--mg-ry));
+  transition: transform .35s cubic-bezier(.2,.7,.25,1);
+}
+.mg-hero-art .mg-orbit-image {
+  display: block; width: 83.1%; height: auto; max-height: 100%;
+  object-fit: contain; object-position: center;
+  background: transparent; border: 0; border-radius: 0;
+  animation: none; transform: none;
+}
+/* Mask only the decorative concept art, including its dark original edges.
+   The fallback remains an unframed ordinary image on unsupported browsers. */
+@supports (mask-image: radial-gradient(black,transparent)) or (-webkit-mask-image: radial-gradient(black,transparent)) {
+  .mg-hero-art .mg-orbit-image {
+    -webkit-mask-image: radial-gradient(ellipse 53% 52% at 50% 50%, #000 0%, #000 72%, rgba(0,0,0,.88) 80%, transparent 100%);
+    mask-image: radial-gradient(ellipse 53% 52% at 50% 50%, #000 0%, #000 72%, rgba(0,0,0,.88) 80%, transparent 100%);
+  }
+  .mg-work .mg-cover-frame img {
+    -webkit-mask-image: radial-gradient(ellipse 61% 61% at 50% 50%, #000 0%, #000 70%, rgba(0,0,0,.9) 79%, transparent 100%);
+    mask-image: radial-gradient(ellipse 61% 61% at 50% 50%, #000 0%, #000 70%, rgba(0,0,0,.9) 79%, transparent 100%);
+  }
+}
+@supports (mask-composite: intersect) or (-webkit-mask-composite: source-in) {
+  .mg-scene img.mg-edge-feather {
+    --mg-edge-x: 15%;
+    --mg-edge-y: 16%;
+    --mg-mask-ellipse: 65% 65%;
+    --mg-edge-mask: radial-gradient(ellipse var(--mg-mask-ellipse) at center, #000 54%, rgba(0,0,0,.85) 69%, transparent 100%),
+                    linear-gradient(to right, transparent, #000 var(--mg-edge-x), #000 calc(100% - var(--mg-edge-x)), transparent),
+                    linear-gradient(to bottom, transparent, #000 var(--mg-edge-y), #000 calc(100% - var(--mg-edge-y)), transparent);
+    -webkit-mask-image: var(--mg-edge-mask);
+    mask-image: var(--mg-edge-mask);
+    -webkit-mask-composite: source-in, source-in, source-over;
+    mask-composite: intersect, intersect;
+  }
+  .mg-hero-art img.mg-edge-feather { --mg-edge-x: 12%; --mg-edge-y: 12%; }
+  [data-theme="light"] .mg-scene img.mg-edge-feather { --mg-mask-ellipse: 56% 58%; }
+}
+.mg-work .mg-cover-frame.mg-scene {
+  aspect-ratio: 16 / 9; background: transparent;
+  border: 0; border-radius: 0; box-shadow: none;
+  overflow: hidden; /* contain tilt within the artwork stage */
+}
+.mg-work .mg-cover-frame img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  object-position: center; border: 0; border-radius: 0; background: transparent;
+  transform: none; transition: none;
+}
+.mg-work .mg-cover-frame:hover img { transform: none; }
+.mg-work .mg-cover { min-width: 0; }
+.mg-work .mg-cover figcaption { padding-top: .15rem; }
+.mg-work .featured-projects { gap: clamp(2.8rem,5.5vw,5rem); }
+.mg-work .additional-work { margin-top: clamp(3.25rem, 6vw, 5.5rem); }
+.mg-work .engineering-grid { align-items: start; }
+.mg-work .engineering-card {
+  align-self: start; min-height: 0; height: auto;
+  border-radius: 10px; background: var(--surface, transparent);
+  box-shadow: none;
+}
+.mg-work .engineering-card .mg-cover-frame { border: 0; border-radius: 0; }
+.mg-work .engineering-copy { flex: 0 1 auto; gap: .55rem; }
+.mg-work .engineering-copy .project-links { margin-top: .4rem; padding-top: .25rem; }
+/* Preserve native details layout; never animate height of an entire grid row. */
+.mg-work { padding-bottom: clamp(1.5rem, 3.3vw, 3rem); }
+.mg-work + .experience-section { padding-top: clamp(1.5rem, 3.3vw, 3rem); }
+.mg-work .mg-project-details { margin-top: .15rem; }
+.mg-work .mg-project-details[open] > :not(summary) { animation: none; }
+
+/* Use the actual current light-theme selector if it differs. */
+[data-theme="light"] .mg-hero {
+  background: radial-gradient(ellipse at 79% 46%, rgba(110,62,133,.10), transparent 54%);
+}
+[data-theme="light"] .mg-hero-art.mg-scene { border: 0; background: transparent; }
+[data-theme="light"] .mg-scene::before {
+  background: radial-gradient(ellipse at 52% 52%, rgba(89,44,110,.32) 0%, rgba(133,88,158,.15) 43%, transparent 73%);
+}
+[data-theme="light"] .mg-type-role { color: #65347a; }
+
+/* Motion: different choreography for different content. All base states are
+   readable with no JS. Only hero and visible scenes use ambient movement. */
+@keyframes mg-hero-arrival {
+  from { opacity: .35; transform: translate3d(0,18px,0) scale(.96); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes mg-float-orb {
+  0%,100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -8px; rotate: .45deg; }
+}
+@keyframes mg-ambient-light {
+  0%,100% { opacity: .64; transform: scale(.98); }
+  50% { opacity: .93; transform: scale(1.045); }
+}
+@keyframes mg-name-enter {
+  from { opacity: .3; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes mg-content-rise {
+  from { opacity: .4; transform: translate3d(0,12px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes mg-work-depth {
+  from { opacity: .45; transform: translate3d(0,12px,0) scale(.98); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.mg-motion-ready:not(.mg-motion-paused) .mg-hero-copy h1 { animation: mg-name-enter .65s cubic-bezier(.16,1,.3,1) both; }
+  html.mg-motion-ready:not(.mg-motion-paused) .mg-hero-art .mg-orbit-image { animation: mg-hero-arrival .8s cubic-bezier(.16,1,.3,1) both, mg-float-orb 8s ease-in-out .8s infinite; animation-play-state: running, paused; }
+  html.mg-motion-ready:not(.mg-motion-paused) .mg-hero-art.mg-ambient-active .mg-orbit-image { animation-play-state: running, running; }
+  html.mg-motion-ready:not(.mg-motion-paused) .mg-hero-art.mg-ambient-active::before { animation: mg-ambient-light 10s ease-in-out infinite; }
+  html.mg-motion-ready:not(.mg-motion-paused) .mg-work .mg-motion-enter .mg-scene-layer img { animation: mg-work-depth .6s cubic-bezier(.16,1,.3,1) backwards; }
+  html.mg-motion-ready:not(.mg-motion-paused) .skill-group.mg-motion-enter,
+  html.mg-motion-ready:not(.mg-motion-paused) .timeline-item.mg-motion-enter {
+    animation: mg-content-rise .52s cubic-bezier(.16,1,.3,1) both;
+    animation-delay: var(--mg-enter-delay,0ms);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.mg-motion-ready:not(.mg-motion-paused) .mg-scene:hover::before { opacity: 1; }
+  html.mg-motion-ready:not(.mg-motion-paused) .mg-hero-actions .button {
+    transition: transform .24s ease, background-color .24s ease, color .24s ease;
+  }
+  html.mg-motion-ready:not(.mg-motion-paused) .mg-hero-actions .button:hover { transform: translateY(-2px); }
+  html.mg-motion-ready:not(.mg-motion-paused) .mg-hero-actions .button:active { transform: translateY(0); }
+}
+@media (max-width: 900px) {
+  .mg-hero { min-height: 0; }
+  .mg-hero .mg-hero-layout { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .mg-hero-art.mg-scene { max-width: 550px; margin-inline: auto; }
+}
+@media (max-width: 640px) {
+  main > .section { padding-block: 3.75rem; }
+  .mg-hero { padding-block: calc(var(--header-height) + 1.5rem) 1.75rem; }
+  .mg-hero .mg-hero-layout { gap: .75rem; }
+  .mg-hero .mg-hero-copy { display: contents; }
+  .mg-hero-intro, .mg-hero-details { display: block; min-width: 0; }
+  .mg-hero-art.mg-scene {
+    max-width: 19.5rem;
+    aspect-ratio: 1.28;
+    order: 1;
+  }
+  .mg-hero-details { order: 2; }
+  .mg-hero-art .mg-hero-art-inner.mg-scene-layer { min-height: 0; }
+  .mg-hero-art .mg-orbit-image { width: auto; height: 100%; max-width: 100%; }
+  .mg-hero .mg-eyebrow { margin-bottom: .9rem; }
+  .mg-hero .mg-hero-role { margin-bottom: 0; }
+  .mg-type-role { font-size: clamp(1.1rem,5vw,1.45rem); }
+  .mg-work .work-intro { gap: 1rem; margin-bottom: 2.25rem; }
+  .mg-work .featured-projects { gap: 2.25rem; }
+  .mg-work .engineering-grid { grid-template-columns: minmax(0,1fr); }
+  .mg-work .engineering-grid > .engineering-card { grid-column: 1 / -1; }
+}
+/* Pause all custom motion, including the blinking caret. Base styles remain visible. */
+html.mg-motion-paused { scroll-behavior: auto !important; }
+html.mg-motion-paused .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+html.mg-motion-paused .mg-scene-layer,
+html.mg-motion-paused .mg-orbit-image,
+html.mg-motion-paused .mg-scene::before,
+html.mg-motion-paused .mg-scene::after,
+html.mg-motion-paused .mg-type-cursor,
+html.mg-motion-paused .mg-hero-copy h1,
+html.mg-motion-paused .mg-motion-enter,
+html.mg-motion-paused .mg-motion-enter .mg-scene-layer,
+html.mg-motion-paused .mg-hero-actions .button {
+  animation: none !important; transition: none !important; transform: none !important;
+}
+html.mg-motion-paused .mg-type-cursor { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .mg-hero .mg-orbit-image, .mg-scene-layer, .mg-scene::before, .mg-scene::after,
+  .mg-type-cursor, .mg-hero-copy h1, .mg-motion-enter, .mg-motion-enter .mg-scene-layer,
+  .mg-hero-actions .button {
+    animation: none !important; transition: none !important; transform: none !important;
+  }
+  .mg-type-cursor { opacity: 0 !important; }
+}
+
+/* MG real 3D: the original image remains in normal flow as a sizing anchor. */
+[data-mg-3d] {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+[data-mg-3d] > .mg-3d-surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+  background: transparent;
+  border: 0;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+[data-mg-3d].mg-3d-ready > .mg-3d-surface { opacity: 1; }
+/* Hide fallback only after a successful rendered frame; retain geometry. */
+[data-mg-3d].mg-3d-ready .mg-scene-layer,
+[data-mg-3d].mg-3d-ready .mg-hero-art-inner,
+[data-mg-3d].mg-3d-ready > img {
+  visibility: hidden;
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+/* The scene's own lighting replaces the old baked-image stage. */
+html [data-mg-3d].mg-3d-ready {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html [data-mg-3d].mg-3d-ready::before,
+html [data-mg-3d].mg-3d-ready::after {
+  animation: none !important;
+  opacity: 0 !important;
+}
+/* Preserve a subtle glow from the section, not a rectangle around the canvas. */
+[data-mg-3d].mg-3d-ready > .mg-3d-surface {
+  filter: drop-shadow(0 8px 17px rgba(91,42,101,.10));
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mg-3d] > .mg-3d-surface { transition: none; }
+}
+html.mg-motion-paused [data-mg-3d] > .mg-3d-surface { transition: none; }
