@@ -627,6 +627,17 @@ const builders = {
   lead,
 };
 
+const studioLooks = {
+  hero: { key: 0xfff3ff, rim: 0xb98cf0, fill: 0xd8e3ff, environment: 1.14 },
+  rikaz: { key: 0xfff1e1, rim: 0xd8b5eb, fill: 0xe8e4f4, environment: 1.2 },
+  plansi: { key: 0xf5efff, rim: 0xa996d8, fill: 0xb7d9dc, environment: 1.02 },
+  schedora: { key: 0xfff3e9, rim: 0xc595d2, fill: 0xa8d7cd, environment: 1.04 },
+  'arabic-nlp': { key: 0xeeeaff, rim: 0x8d9ee4, fill: 0x9ed8df, environment: 1.08 },
+  'smart-meeting-room': { key: 0xfff0df, rim: 0xa99bc7, fill: 0xc8dfdf, environment: 1.02 },
+  predictai: { key: 0xeaf1ff, rim: 0x9b8cdb, fill: 0xadd9e6, environment: 1.08 },
+  lead: { key: 0xffeefa, rim: 0xc08add, fill: 0xc3d9ee, environment: 1.06 },
+};
+
 /* Studio reflection map made procedurally; no network images. */
 function environment(renderer) {
   const studio = new T.Scene();
@@ -647,15 +658,17 @@ function environment(renderer) {
   return env;
 }
 function shadowTexture() {
+  const size = 256;
+  const center = size / 2;
   const cv = document.createElement('canvas');
-  cv.width = cv.height = 128;
+  cv.width = cv.height = size;
   const c = cv.getContext('2d');
-  const g = c.createRadialGradient(64, 64, 4, 64, 64, 63);
+  const g = c.createRadialGradient(center, center, 8, center, center, center - 4);
   g.addColorStop(0, 'rgba(46,19,65,.45)');
   g.addColorStop(0.55, 'rgba(46,19,65,.17)');
   g.addColorStop(1, 'rgba(46,19,65,0)');
   c.fillStyle = g;
-  c.fillRect(0, 0, 128, 128);
+  c.fillRect(0, 0, size, size);
   return new T.CanvasTexture(cv);
 }
 let shadow;
@@ -667,26 +680,32 @@ function shadowMaterial() {
     shader.fragmentShader = `uniform vec2 shadowViewport;\n${shader.fragmentShader}`.replace(
       '#include <color_fragment>',
       `#include <color_fragment>
-       // The perspective camera can project the radial shadow past the frame.
-       float edge = min(gl_FragCoord.y, min(gl_FragCoord.x, shadowViewport.x - gl_FragCoord.x));
-       diffuseColor.a *= smoothstep(1.0, shadowViewport.y * 0.14, edge);`,
+       // Feather every viewport edge because the perspective camera can crop the shadow quad.
+       float edgeX = min(gl_FragCoord.x, shadowViewport.x - gl_FragCoord.x);
+       float edgeY = min(gl_FragCoord.y, shadowViewport.y - gl_FragCoord.y);
+       float edge = min(edgeX, edgeY);
+       float edgeScale = min(shadowViewport.x, shadowViewport.y);
+       float featherStart = edgeScale * 0.035;
+       float feather = edgeScale * 0.16;
+       diffuseColor.a *= smoothstep(featherStart, featherStart + feather, edge);`,
     );
   };
   return material;
 }
 function build(rec) {
   const scene = new T.Scene();
+  const look = studioLooks[rec.id] ?? studioLooks.hero;
   scene.environment = state.env.texture;
-  scene.environmentIntensity = 1.05;
+  scene.environmentIntensity = look.environment;
   const hemi = new T.HemisphereLight(0xf5e5ff, 0x5e3b73, 0.55);
   scene.add(hemi);
-  const key = new T.DirectionalLight(0xfff4ff, 1.65);
+  const key = new T.DirectionalLight(look.key, 1.65);
   key.position.set(-4, 6, 5);
   scene.add(key);
-  const rim = new T.DirectionalLight(0xab7ef3, 1.1);
+  const rim = new T.DirectionalLight(look.rim, 1.1);
   rim.position.set(4, 3, -4);
   scene.add(rim);
-  const fill = new T.DirectionalLight(0xc5d9ff, 0.35);
+  const fill = new T.DirectionalLight(look.fill, 0.35);
   fill.position.set(3, 1, 6);
   scene.add(fill);
   const stage = group(scene),
@@ -701,22 +720,31 @@ function build(rec) {
   );
   sh.rotation.x = -Math.PI / 2;
   const animate = builders[rec.id](model);
+  const animatedBounds = new T.Box3().makeEmpty();
+  for (let time = 0; time <= 64; time += 0.5) {
+    animate(time);
+    model.updateMatrixWorld(true);
+    animatedBounds.union(new T.Box3().setFromObject(model));
+  }
   animate(0);
   model.updateMatrixWorld(true);
-  const bounds = new T.Box3().setFromObject(model);
-  const center = bounds.getCenter(new T.Vector3());
-  const size = bounds.getSize(new T.Vector3());
-  // Center model vertically; include generous movement margin. Camera angles remain intentional.
+  const center = animatedBounds.getCenter(new T.Vector3());
+  const size = animatedBounds.getSize(new T.Vector3());
   model.position.sub(center);
-  sh.position.y = -size.y / 2 - 0.09;
+  sh.position.y = animatedBounds.min.y - center.y - 0.09;
+  const fitPadding = new T.Vector3(
+    Math.max(size.x * 0.025, 0.04),
+    Math.max(size.y * 0.025, 0.04),
+    Math.max(size.z * 0.025, 0.04),
+  );
+  animatedBounds.expandByVector(fitPadding);
+  rec.fitBounds = animatedBounds.translate(center.clone().negate());
   const camera = new T.PerspectiveCamera(34, 1, 0.1, 80);
-  const framing = { 'smart-meeting-room': 0.57, lead: 0.65 };
   rec.scene = scene;
   rec.stage = stage;
   rec.camera = camera;
   rec.animate = animate;
   rec.hemi = hemi;
-  rec.radius = Math.max(size.x, size.y, size.z) * (framing[rec.id] ?? 0.61);
   rec.time = 0;
   rec.lastTick = 0;
 }
@@ -846,9 +874,34 @@ function draw(rec, now, animate) {
     camera.aspect = w / h;
     const halfV = T.MathUtils.degToRad(camera.fov / 2);
     const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
-    const distance = (rec.radius / Math.sin(Math.min(halfV, halfH))) * 1.01;
     const meetingRoom = rec.id === 'smart-meeting-room';
-    camera.position.set(distance * (meetingRoom ? 0.27 : 0.13), distance * (meetingRoom ? 0.42 : 0.18), distance);
+    const viewDirection = new T.Vector3(meetingRoom ? 0.27 : 0.13, meetingRoom ? 0.42 : 0.18, 1).normalize();
+    const viewRight = new T.Vector3(0, 1, 0).cross(viewDirection).normalize();
+    const viewUp = viewDirection.clone().cross(viewRight).normalize();
+    const tiltX = [-0.12, -0.09, -0.06, -0.03, 0, 0.03, 0.06, 0.09, 0.12];
+    const tiltY = [-0.19, -0.152, -0.114, -0.076, -0.038, 0, 0.038, 0.076, 0.114, 0.152, 0.19];
+    const corners = [];
+    for (const x of [rec.fitBounds.min.x, rec.fitBounds.max.x]) {
+      for (const y of [rec.fitBounds.min.y, rec.fitBounds.max.y]) {
+        for (const z of [rec.fitBounds.min.z, rec.fitBounds.max.z]) corners.push(new T.Vector3(x, y, z));
+      }
+    }
+    let requiredDistance = 0;
+    for (const rx of tiltX) {
+      for (const ry of tiltY) {
+        const tilt = new T.Euler(rx, ry, 0);
+        for (const corner of corners) {
+          const point = corner.clone().applyEuler(tilt);
+          const depth = point.dot(viewDirection);
+          requiredDistance = Math.max(
+            requiredDistance,
+            depth + Math.abs(point.dot(viewRight)) / Math.tan(halfH),
+            depth + Math.abs(point.dot(viewUp)) / Math.tan(halfV),
+          );
+        }
+      }
+    }
+    camera.position.copy(viewDirection).multiplyScalar(requiredDistance * 1.08);
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
     rec.framed = true;
