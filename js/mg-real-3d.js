@@ -627,6 +627,17 @@ const builders = {
   lead,
 };
 
+const studioLooks = {
+  hero: { key: 0xfff3ff, rim: 0xb98cf0, fill: 0xd8e3ff, environment: 1.14 },
+  rikaz: { key: 0xfff1e1, rim: 0xd8b5eb, fill: 0xe8e4f4, environment: 1.2 },
+  plansi: { key: 0xf5efff, rim: 0xa996d8, fill: 0xb7d9dc, environment: 1.02 },
+  schedora: { key: 0xfff3e9, rim: 0xc595d2, fill: 0xa8d7cd, environment: 1.04 },
+  'arabic-nlp': { key: 0xeeeaff, rim: 0x8d9ee4, fill: 0x9ed8df, environment: 1.08 },
+  'smart-meeting-room': { key: 0xfff0df, rim: 0xa99bc7, fill: 0xc8dfdf, environment: 1.02 },
+  predictai: { key: 0xeaf1ff, rim: 0x9b8cdb, fill: 0xadd9e6, environment: 1.08 },
+  lead: { key: 0xffeefa, rim: 0xc08add, fill: 0xc3d9ee, environment: 1.06 },
+};
+
 /* Studio reflection map made procedurally; no network images. */
 function environment(renderer) {
   const studio = new T.Scene();
@@ -676,17 +687,18 @@ function shadowMaterial() {
 }
 function build(rec) {
   const scene = new T.Scene();
+  const look = studioLooks[rec.id] ?? studioLooks.hero;
   scene.environment = state.env.texture;
-  scene.environmentIntensity = 1.05;
+  scene.environmentIntensity = look.environment;
   const hemi = new T.HemisphereLight(0xf5e5ff, 0x5e3b73, 0.55);
   scene.add(hemi);
-  const key = new T.DirectionalLight(0xfff4ff, 1.65);
+  const key = new T.DirectionalLight(look.key, 1.65);
   key.position.set(-4, 6, 5);
   scene.add(key);
-  const rim = new T.DirectionalLight(0xab7ef3, 1.1);
+  const rim = new T.DirectionalLight(look.rim, 1.1);
   rim.position.set(4, 3, -4);
   scene.add(rim);
-  const fill = new T.DirectionalLight(0xc5d9ff, 0.35);
+  const fill = new T.DirectionalLight(look.fill, 0.35);
   fill.position.set(3, 1, 6);
   scene.add(fill);
   const stage = group(scene),

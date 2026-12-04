@@ -230,9 +230,9 @@ p {
 .site-header.scrolled {
   height: 66px;
   border-color: var(--line);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
 }
 
 .nav-shell {
@@ -2152,8 +2152,9 @@ html.mg-motion-ready:not(.mg-motion-paused) .mg-type-visible .mg-type-cursor {
   .mg-hero .mg-hero-copy { display: contents; }
   .mg-hero-intro, .mg-hero-details { display: block; min-width: 0; }
   .mg-hero-art.mg-scene {
-    max-width: 19.5rem;
-    aspect-ratio: 1.28;
+    width: min(100%, 22rem);
+    max-width: 22rem;
+    aspect-ratio: 1.08;
     order: 1;
   }
   .mg-hero-details { order: 2; }
