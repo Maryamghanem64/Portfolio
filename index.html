@@ -29,7 +29,7 @@
       delete document.documentElement.dataset.mg3d;
       if (new URLSearchParams(location.search).has('mg3d-debug')) {
         for (const host of document.querySelectorAll('[data-mg-3d]')) {
-          console.warn('[MG 3D]', host.dataset.mg3d, 'fallback', 'bootstrap module did not run within 8 s');
+          console.warn('[MG 3D]', host.getAttribute('data-mg-3d'), 'fallback', 'bootstrap module did not run within 8 s');
         }
       }
     }, 8000);
@@ -49,7 +49,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/mg-mark.png">
-  <link rel="stylesheet" href="css/style.css?v=20261204-1">
+  <link rel="stylesheet" href="css/style.css?v=20261204-2">
+  <script>
+    const heroPoster = document.createElement('link');
+    heroPoster.rel = 'preload';
+    heroPoster.as = 'image';
+    heroPoster.fetchPriority = 'high';
+    heroPoster.href = `assets/hero/poster-${document.documentElement.dataset.theme}.webp`;
+    document.head.append(heroPoster);
+  </script>
 </head>
 
 <body>
@@ -584,6 +592,24 @@
     const root = document.documentElement;
     const hosts = document.querySelectorAll('[data-mg-3d]');
     const hero = document.querySelector('[data-mg-3d="hero"]');
+    // Posters load independently of WebGL and use the same theme as the first paint.
+    const posters = Array.from(hosts, host => {
+      const image = document.createElement('img');
+      image.className = 'mg-3d-poster';
+      image.alt = '';
+      image.setAttribute('aria-hidden', 'true');
+      image.loading = host === hero ? 'eager' : 'lazy';
+      if (host === hero) image.fetchPriority = 'high';
+      image.addEventListener('load', () => { host.dataset.mgPosterReady = ''; });
+      image.addEventListener('error', () => { delete host.dataset.mgPosterReady; });
+      host.append(image);
+      return { image, path: host === hero ? 'assets/hero/poster' : `assets/projects/posters/${host.getAttribute('data-mg-3d')}` };
+    });
+    const updatePosters = () => {
+      for (const { image, path } of posters) image.src = `${path}-${root.dataset.theme}.webp`;
+    };
+    updatePosters();
+    new MutationObserver(updatePosters).observe(root, { attributeFilter: ['data-theme'] });
     const debug = new URLSearchParams(location.search).has('mg3d-debug')
       ? (event, scene, detail) => console[event === 'fallback' ? 'warn' : 'info']('[MG 3D]', scene, event, detail)
       : null;
@@ -591,13 +617,13 @@
       for (const host of hosts) {
         if (host.dataset.mg3dState === 'fallback') continue;
         host.dataset.mg3dState = 'fallback';
-        debug?.('fallback', host.dataset.mg3d, reason);
+        debug?.('fallback', host.getAttribute('data-mg-3d'), reason);
       }
     };
     for (const host of hosts) host.dataset.mg3dState = 'idle';
     clearTimeout(window.mg3dStartup);
     if (!root.dataset.mg3d) fallback('bootstrap module did not run within 8 s');
-    let phase = 'waiting for initial paint and idle callback';
+    let phase = 'waiting for initial paint';
     const timeout = setTimeout(() => fallback(`startup exceeded 8 s while ${phase}`), 8000);
     async function startMG() {
       if (hero.dataset.mg3dState === 'fallback') return;
@@ -628,7 +654,7 @@
           });
         }
         phase = 'importing Three.js and the scene module';
-        const { start } = await import('./js/mg-real-3d.js?v=20261204-5');
+        const { start } = await import('./js/mg-real-3d.js?v=20261204-6');
         if (hero.dataset.mg3dState === 'fallback') {
           context.getExtension('WEBGL_lose_context')?.loseContext();
           return;
@@ -642,10 +668,8 @@
         clearTimeout(timeout);
       }
     }
-    requestAnimationFrame(() => {
-      if ('requestIdleCallback' in window) requestIdleCallback(startMG, { timeout: 1000 });
-      else requestAnimationFrame(startMG);
-    });
+    // Let the HTML and poster paint, then start without waiting for an idle slot.
+    requestAnimationFrame(() => setTimeout(startMG, 0));
   </script>
 </body>
 </html>

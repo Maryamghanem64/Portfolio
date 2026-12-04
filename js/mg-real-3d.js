@@ -659,6 +659,21 @@ function shadowTexture() {
   return new T.CanvasTexture(cv);
 }
 let shadow;
+const shadowViewport = { value: new T.Vector2() };
+function shadowMaterial() {
+  const material = new T.MeshBasicMaterial({ map: shadow, transparent: true, depthWrite: false, opacity: 0.36 });
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.shadowViewport = shadowViewport;
+    shader.fragmentShader = `uniform vec2 shadowViewport;\n${shader.fragmentShader}`.replace(
+      '#include <color_fragment>',
+      `#include <color_fragment>
+       // The perspective camera can project the radial shadow past the frame.
+       float edge = min(gl_FragCoord.y, min(gl_FragCoord.x, shadowViewport.x - gl_FragCoord.x));
+       diffuseColor.a *= smoothstep(1.0, shadowViewport.y * 0.14, edge);`,
+    );
+  };
+  return material;
+}
 function build(rec) {
   const scene = new T.Scene();
   scene.environment = state.env.texture;
@@ -839,6 +854,7 @@ function draw(rec, now, animate) {
     rec.framed = true;
   }
   rec.hemi.intensity = state.light ? 0.8 : 0.55;
+  shadowViewport.value.set(w, h);
   r.clear(true, true, true);
   r.render(rec.scene, camera);
   if (r.getContext().isContextLost()) return false;
@@ -849,6 +865,7 @@ function draw(rec, now, animate) {
   rec.needsStill = false;
   if (!ready(rec)) {
     setStatus(rec, 'ready');
+    rec.motionAfter = performance.now() + (rec.host.hasAttribute('data-mg-poster-ready') ? 200 : 0);
     if (state.debug) {
       const { calls, triangles } = r.info.render;
       setTimeout(() => {
@@ -944,7 +961,7 @@ function frame(now) {
     state.slowRaf = now - state.submittedAt > interval + 18;
     state.submittedAt = 0;
   }
-  if (now - state.last < interval) {
+  if (now - state.last < interval || animate && now < rec.motionAfter) {
     schedule();
     return;
   }
@@ -953,14 +970,12 @@ function frame(now) {
     schedule();
     return;
   }
-  state.last = now;
-
   if (!state.env) {
     try {
       if (!M) {
         M = materials();
         shadow = shadowTexture();
-        M.shadow = new T.MeshBasicMaterial({ map: shadow, transparent: true, depthWrite: false, opacity: 0.36 });
+        M.shadow = shadowMaterial();
       }
       state.env = environment(state.renderer);
       for (const record of state.records) if (record.scene) record.scene.environment = state.env.texture;
@@ -973,7 +988,13 @@ function frame(now) {
     return;
   }
   try {
-    if (!rec.scene) build(rec);
+    if (!rec.scene) {
+      build(rec);
+      // Keep geometry construction separate from first-draw shader and buffer work.
+      schedule();
+      return;
+    }
+    state.last = now;
     const start = performance.now();
     if (!draw(rec, now, animate)) return;
     // First-frame shader compilation is excluded from sustained frame cost.

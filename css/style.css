@@ -2197,13 +2197,14 @@ html.mg-motion-paused .mg-type-cursor { opacity: 0; }
   .mg-type-cursor { opacity: 0 !important; }
 }
 
-/* MG real 3D: the original image remains in normal flow as a sizing anchor. */
+/* MG real 3D: the existing scene frames reserve the artwork dimensions. */
 [data-mg-3d] {
   position: relative;
   isolation: isolate;
   min-width: 0;
 }
-[data-mg-3d] > .mg-3d-surface {
+[data-mg-3d] > .mg-3d-surface,
+[data-mg-3d] > img.mg-3d-poster {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2214,20 +2215,31 @@ html.mg-motion-paused .mg-type-cursor { opacity: 0; }
   background: transparent;
   border: 0;
   opacity: 0;
-  transition: opacity 250ms ease;
   filter: drop-shadow(0 8px 17px rgba(91,42,101,.10));
 }
+html [data-mg-3d] > img.mg-3d-poster {
+  z-index: 3;
+  object-fit: contain;
+  -webkit-mask: none;
+  mask: none;
+}
+html [data-mg3d-state="ready"] > img.mg-3d-poster {
+  transition: opacity 200ms ease;
+}
+[data-mg-poster-ready]:not([data-mg3d-state="ready"]) > img.mg-3d-poster { opacity: 1; }
 .mg-3d-surface > canvas { display: block; width: 100%; height: 100%; }
 [data-mg3d-state="ready"] > .mg-3d-surface { opacity: 1; }
-/* Keep the original art in flow, including on browsers without JavaScript. */
-html[data-mg3d] [data-mg-3d]:not([data-mg3d-state="fallback"]) > .mg-scene-layer {
+/* Keep the original artwork available when scripts or matching posters fail. */
+html[data-mg3d] [data-mg-3d]:not([data-mg3d-state="fallback"]) > .mg-scene-layer,
+html[data-mg3d] [data-mg-poster-ready] > .mg-scene-layer {
   visibility: hidden;
   animation: none !important;
   transform: none !important;
   transition: none !important;
 }
-html[data-mg3d] [data-mg-3d]:not([data-mg3d-state="fallback"]) > .mg-scene-layer img {
-  animation: none !important;
+html[data-mg3d] [data-mg-3d]:not([data-mg3d-state="fallback"]) > .mg-scene-layer img,
+html[data-mg3d] [data-mg-poster-ready] > .mg-scene-layer img {
+  display: none;
 }
 [data-mg3d-state="fallback"] > .mg-3d-surface { visibility: hidden; }
 /* The scene's own lighting replaces the old baked-image stage. */
@@ -2238,11 +2250,13 @@ html [data-mg3d-state="ready"] {
   transform: none !important;
 }
 html [data-mg3d-state="ready"]::before,
-html [data-mg3d-state="ready"]::after {
+html [data-mg3d-state="ready"]::after,
+html [data-mg-poster-ready]::before,
+html [data-mg-poster-ready]::after {
   animation: none !important;
   opacity: 0 !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-mg-3d] > .mg-3d-surface { transition: none; }
+  html [data-mg-3d] > img.mg-3d-poster { transition: none; }
 }
-html.mg-motion-paused [data-mg-3d] > .mg-3d-surface { transition: none; }
+html.mg-motion-paused [data-mg-3d] > img.mg-3d-poster { transition: none; }
