@@ -628,7 +628,7 @@
           });
         }
         phase = 'importing Three.js and the scene module';
-        const { start } = await import('./js/mg-real-3d.js?v=20261204-4');
+        const { start } = await import('./js/mg-real-3d.js?v=20261204-5');
         if (hero.dataset.mg3dState === 'fallback') {
           context.getExtension('WEBGL_lose_context')?.loseContext();
           return;

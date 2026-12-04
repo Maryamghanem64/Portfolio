@@ -11,8 +11,11 @@ const W = 1024,
   H = 768;
 const DESKTOP_FPS = [24, 18, 12, 8];
 const MOBILE_FPS = [18, 14, 10, 6];
-const DPR_CAPS = [1.25, 0.8, 0.6, 0.5];
-const PIXEL_SCALES = [1, 0.65, 0.4, 0.3];
+const DESKTOP_DPR_CAPS = [1.25, 0.8, 0.6, 0.5];
+const DESKTOP_PIXEL_CAPS = [300000, 195000, 120000, 90000];
+// The first mobile quality drop reduces FPS while keeping the same backing resolution.
+const MOBILE_DPR_CAPS = [1.5, 1.5, 1.25, 1];
+const MOBILE_PIXEL_CAPS = [200000, 200000, 150000, 120000];
 const state = {
   renderer: null,
   env: null,
@@ -800,13 +803,13 @@ function draw(rec, now, animate) {
   const r = state.renderer;
   if (state.owner !== rec) parkCanvas();
   const mobile = coarse.matches;
-  const dpr = Math.min(mobile ? 1 : 1.25, DPR_CAPS[rec.quality]);
-  const pixels = (mobile ? 120000 : 300000) * PIXEL_SCALES[rec.quality];
+  const dpr = (mobile ? MOBILE_DPR_CAPS : DESKTOP_DPR_CAPS)[rec.quality];
+  const pixels = (mobile ? MOBILE_PIXEL_CAPS : DESKTOP_PIXEL_CAPS)[rec.quality];
   const { width, height } = rec.box;
   const scale = Math.min(dpr, devicePixelRatio || 1, W / width, H / height,
     Math.sqrt(pixels / (width * height)));
-  const w = Math.max(2, Math.floor(width * scale));
-  const h = Math.max(2, Math.floor(height * scale));
+  const w = Math.max(2, Math.round(width * scale));
+  const h = Math.max(2, Math.round(height * scale));
   if (r.domElement.width !== w || r.domElement.height !== h) {
     r.setSize(w, h, false);
     r.setScissor(0, 0, w, h);
