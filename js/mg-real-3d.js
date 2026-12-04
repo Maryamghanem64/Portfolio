@@ -727,7 +727,16 @@ function build(rec) {
   model.position.sub(center);
   sh.position.y = -size.y / 2 - 0.09;
   const camera = new T.PerspectiveCamera(34, 1, 0.1, 80);
-  const framing = { 'smart-meeting-room': 0.57, lead: 0.65 };
+  // Slightly tighter framing for project scenes; retain a small motion-safe margin.
+  const framing = {
+    rikaz: 0.55,
+    plansi: 0.55,
+    schedora: 0.55,
+    'arabic-nlp': 0.55,
+    'smart-meeting-room': 0.52,
+    predictai: 0.55,
+    lead: 0.58,
+  };
   rec.scene = scene;
   rec.stage = stage;
   rec.camera = camera;
