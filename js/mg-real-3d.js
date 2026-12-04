@@ -13,9 +13,19 @@ const DESKTOP_FPS = [24, 18, 12, 8];
 const MOBILE_FPS = [18, 14, 10, 6];
 const DESKTOP_DPR_CAPS = [1.25, 0.8, 0.6, 0.5];
 const DESKTOP_PIXEL_CAPS = [300000, 195000, 120000, 90000];
-// The first mobile quality drop reduces FPS while keeping the same backing resolution.
+// The first mobile quality drops lower FPS while retaining 1.5x rendering on capable devices.
 const MOBILE_DPR_CAPS = [1.5, 1.5, 1.25, 1];
-const MOBILE_PIXEL_CAPS = [200000, 200000, 150000, 120000];
+const MOBILE_PIXEL_CAPS = [450000, 450000, 300000, 150000];
+const MOBILE_CAMERA_PROFILES = {
+  hero: { fov: 32, zoom: 1.2 },
+  rikaz: { fov: 34, zoom: 1.18 },
+  plansi: { fov: 33, zoom: 1.2 },
+  schedora: { fov: 34, zoom: 1.18 },
+  'arabic-nlp': { fov: 36, zoom: 1.16 },
+  'smart-meeting-room': { fov: 38, zoom: 1.15 },
+  predictai: { fov: 33, zoom: 1.2 },
+  lead: { fov: 33, zoom: 1.2 },
+};
 const state = {
   renderer: null,
   env: null,
@@ -721,10 +731,24 @@ function build(rec) {
   sh.rotation.x = -Math.PI / 2;
   const animate = builders[rec.id](model);
   const animatedBounds = new T.Box3().makeEmpty();
+  const meshBounds = new Map();
+  const fitMeshes = [];
+  model.traverse((object) => {
+    if (!object.geometry) return;
+    if (!object.geometry.boundingBox) object.geometry.computeBoundingBox();
+    if (!object.geometry.boundingBox) return;
+    fitMeshes.push(object);
+    meshBounds.set(object, new T.Box3().makeEmpty());
+  });
   for (let time = 0; time <= 64; time += 0.5) {
     animate(time);
     model.updateMatrixWorld(true);
     animatedBounds.union(new T.Box3().setFromObject(model));
+    for (const object of fitMeshes) {
+      meshBounds.get(object).union(
+        object.geometry.boundingBox.clone().applyMatrix4(object.matrixWorld),
+      );
+    }
   }
   animate(0);
   model.updateMatrixWorld(true);
@@ -737,8 +761,12 @@ function build(rec) {
     Math.max(size.y * 0.025, 0.04),
     Math.max(size.z * 0.025, 0.04),
   );
+  const offset = center.clone().negate();
   animatedBounds.expandByVector(fitPadding);
-  rec.fitBounds = animatedBounds.translate(center.clone().negate());
+  rec.fitBounds = animatedBounds.translate(offset.clone());
+  rec.fitBoxes = [...meshBounds.values()]
+    .filter((bounds) => !bounds.isEmpty())
+    .map((bounds) => bounds.clone().translate(offset).expandByVector(fitPadding));
   const camera = new T.PerspectiveCamera(34, 1, 0.1, 80);
   rec.scene = scene;
   rec.stage = stage;
@@ -870,8 +898,11 @@ function draw(rec, now, animate) {
   rec.stage.rotation.x = rec.rx;
   rec.stage.rotation.y = rec.ry;
   const camera = rec.camera;
-  if (camera.aspect !== w / h || !rec.framed) {
+  const mobileProfile = MOBILE_CAMERA_PROFILES[rec.id];
+  const targetFov = mobile ? mobileProfile.fov : 34;
+  if (camera.aspect !== w / h || camera.fov !== targetFov || !rec.framed) {
     camera.aspect = w / h;
+    camera.fov = targetFov;
     const halfV = T.MathUtils.degToRad(camera.fov / 2);
     const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
     const meetingRoom = rec.id === 'smart-meeting-room';
@@ -880,10 +911,13 @@ function draw(rec, now, animate) {
     const viewUp = viewDirection.clone().cross(viewRight).normalize();
     const tiltX = [-0.12, -0.09, -0.06, -0.03, 0, 0.03, 0.06, 0.09, 0.12];
     const tiltY = [-0.19, -0.152, -0.114, -0.076, -0.038, 0, 0.038, 0.076, 0.114, 0.152, 0.19];
+    const fitBounds = mobile && rec.fitBoxes?.length ? rec.fitBoxes : [rec.fitBounds];
     const corners = [];
-    for (const x of [rec.fitBounds.min.x, rec.fitBounds.max.x]) {
-      for (const y of [rec.fitBounds.min.y, rec.fitBounds.max.y]) {
-        for (const z of [rec.fitBounds.min.z, rec.fitBounds.max.z]) corners.push(new T.Vector3(x, y, z));
+    for (const bounds of fitBounds) {
+      for (const x of [bounds.min.x, bounds.max.x]) {
+        for (const y of [bounds.min.y, bounds.max.y]) {
+          for (const z of [bounds.min.z, bounds.max.z]) corners.push(new T.Vector3(x, y, z));
+        }
       }
     }
     let requiredDistance = 0;
@@ -901,7 +935,37 @@ function draw(rec, now, animate) {
         }
       }
     }
-    camera.position.copy(viewDirection).multiplyScalar(requiredDistance * 1.08);
+    let zoom = 1;
+    if (mobile) {
+      const fitsAtZoom = (candidate) => {
+        const distance = (requiredDistance * 1.08) / candidate;
+        for (const rx of tiltX) {
+          for (const ry of tiltY) {
+            const tilt = new T.Euler(rx, ry, 0);
+            for (const corner of corners) {
+              const point = corner.clone().applyEuler(tilt);
+              const depth = distance - point.dot(viewDirection);
+              if (depth <= 0 ||
+                  Math.abs(point.dot(viewRight)) > depth * Math.tan(halfH) * 0.95 ||
+                  Math.abs(point.dot(viewUp)) > depth * Math.tan(halfV) * 0.95) return false;
+            }
+          }
+        }
+        return true;
+      };
+      let low = 1;
+      let high = mobileProfile.zoom;
+      if (fitsAtZoom(high)) low = high;
+      else {
+        for (let i = 0; i < 12; i++) {
+          const mid = (low + high) / 2;
+          if (fitsAtZoom(mid)) low = mid;
+          else high = mid;
+        }
+      }
+      zoom = low;
+    }
+    camera.position.copy(viewDirection).multiplyScalar((requiredDistance * 1.08) / zoom);
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
     rec.framed = true;
@@ -1183,6 +1247,7 @@ function init(source, context) {
     for (const rec of state.records) {
       rec.hovered = false;
       rec.px = rec.py = 0;
+      rec.framed = false;
     }
     invalidate();
   };
