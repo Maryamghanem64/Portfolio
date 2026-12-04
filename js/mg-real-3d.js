@@ -4,12 +4,15 @@ const HOSTS = [...document.querySelectorAll('[data-mg-3d]')];
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
-const compact = matchMedia('(max-width: 700px)');
 const coarse = matchMedia('(pointer: coarse)');
 const clamp = T.MathUtils.clamp;
 const TAU = Math.PI * 2;
 const W = 1024,
   H = 768;
+const DESKTOP_FPS = [24, 18, 12, 8];
+const MOBILE_FPS = [18, 14, 10, 6];
+const DPR_CAPS = [1.25, 0.8, 0.6, 0.5];
+const PIXEL_SCALES = [1, 0.65, 0.4, 0.3];
 const state = {
   renderer: null,
   env: null,
@@ -17,10 +20,11 @@ const state = {
   raf: 0,
   last: 0,
   lost: false,
-  policy: null,
-  viewportScene: null,
+  owner: null,
+  scrolling: false,
+  scrollTimer: 0,
   moving: null,
-  lastRaf: 0,
+  submittedAt: 0,
   slowRaf: false,
   teardown: [],
 };
@@ -671,8 +675,8 @@ function build(rec) {
     model = group(stage);
   const sh = mesh(
     stage,
-    new T.PlaneGeometry(4.2, 4.2),
-    new T.MeshBasicMaterial({ map: shadow, transparent: true, depthWrite: false, opacity: 0.36 }),
+    cached('stage-shadow', () => new T.PlaneGeometry(4.2, 4.2)),
+    M.shadow,
     0,
     -1.6,
     0,
@@ -699,37 +703,32 @@ function build(rec) {
   rec.lastTick = 0;
 }
 function createRecord(host) {
-  const id = host.getAttribute('data-mg-3d');
-  if (!builders[id]) return null;
-  const canvas = document.createElement('canvas');
-  canvas.className = 'mg-3d-surface';
-  canvas.setAttribute('aria-hidden', 'true');
-  canvas.width = canvas.height = 1;
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return null;
-  host.append(canvas);
+  const surface = document.createElement('div');
+  surface.className = 'mg-3d-surface';
+  surface.setAttribute('aria-hidden', 'true');
+  host.append(surface);
   const rec = {
     host,
-    id,
-    canvas,
-    ctx,
+    id: host.getAttribute('data-mg-3d'),
+    surface,
     near: false,
+    visible: 0,
     hovered: false,
     needsStill: false,
-    ready: false,
     failed: false,
+    timeout: 0,
+    quality: 0,
+    badFrames: 0,
+    goodFrames: 0,
     px: 0,
     py: 0,
     rx: 0,
     ry: 0,
-    time: 0,
-    lastTick: 0,
   };
   const move = (e) => {
-    if (!fine.matches || paused() || e.pointerType === 'touch') return;
-    if (!state.policy || (id !== 'hero' && state.policy.mode !== 'interactive')) return;
-    const b = host.getBoundingClientRect();
-    if (!b.width || !b.height) return;
+    if (!fine.matches || paused() || state.scrolling || e.pointerType === 'touch') return;
+    const b = rec.box;
+    if (!b?.width || !b.height) return;
     rec.px = clamp(((e.clientX - b.left) / b.width) * 2 - 1, -1, 1);
     rec.py = clamp(((e.clientY - b.top) / b.height) * 2 - 1, -1, 1);
   };
@@ -740,9 +739,8 @@ function createRecord(host) {
   };
   const leave = () => {
     rec.px = rec.py = 0;
-    rec.needsStill ||= rec.hovered && rec.ready && id !== 'hero';
+    rec.needsStill ||= rec.hovered && ready(rec) && rec.id !== 'hero';
     rec.hovered = false;
-    rec.lastTick = 0;
     schedule();
   };
   listen(host, 'pointerenter', enter);
@@ -751,37 +749,71 @@ function createRecord(host) {
   listen(host, 'pointercancel', leave);
   return rec;
 }
-function fallback(rec) {
-  rec.ready = false;
-  rec.host.classList.remove('mg-3d-ready');
-  rec.canvas.style.visibility = 'hidden';
+const ready = (rec) => rec.host.dataset.mg3dState === 'ready';
+
+function setStatus(rec, status, reason) {
+  clearTimeout(rec.timeout);
+  rec.timeout = 0;
+  if (reason && rec.host.dataset.mg3dState !== status) state.debug?.(status, rec.id, reason);
+  rec.host.dataset.mg3dState = status;
 }
-function show(rec) {
-  rec.canvas.style.visibility = 'visible';
-  rec.ready = true;
-  rec.host.classList.add('mg-3d-ready');
+function fail(rec, reason) {
+  rec.failed = true;
+  setStatus(rec, 'fallback', reason);
 }
-function visibleBox(rec, margin = 0) {
-  const b = rec.host.getBoundingClientRect();
-  return b.width > 2 && b.height > 2 && b.bottom > -margin && b.top < innerHeight + margin &&
-    b.right > 0 && b.left < innerWidth ? b : null;
+function waitForFrame(rec) {
+  if (rec.host.dataset.mg3dState !== 'fallback') setStatus(rec, 'loading');
+  rec.timeout = setTimeout(() => fail(rec, 'no first WebGL frame within 8 s'), 8000);
 }
-function draw(rec, b, now, still) {
-  if (!rec.scene) build(rec);
-  const r = state.renderer;
-  const { width, height } = r.domElement;
-  const { dpr, pixels } = state.policy;
-  const scale = Math.min(dpr, devicePixelRatio || 1, width / b.width, height / b.height,
-    Math.sqrt(pixels / (b.width * b.height)));
-  const w = Math.max(2, Math.floor(b.width * scale)),
-    h = Math.max(2, Math.floor(b.height * scale));
-  if (rec.canvas.width !== w || rec.canvas.height !== h) {
-    rec.canvas.width = w;
-    rec.canvas.height = h;
+
+function parkCanvas() {
+  const rec = state.owner;
+  if (!rec) return;
+  state.owner = null;
+  const source = state.renderer.domElement;
+  if (!ready(rec)) {
+    source.remove();
+    return;
   }
-  const dt = rec.lastTick ? Math.min(0.125, (now - rec.lastTick) / 1000) : 0;
-  rec.lastTick = still ? 0 : now;
-  if (!still) {
+  rec.snapshot ??= document.createElement('canvas');
+  const snapshot = rec.snapshot;
+  const ctx = snapshot.getContext('2d', { alpha: true });
+  if (!ctx) {
+    source.remove();
+    fail(rec, 'could not create a 2D context for the last WebGL frame');
+    return;
+  }
+  if (snapshot.width !== source.width) snapshot.width = source.width;
+  if (snapshot.height !== source.height) snapshot.height = source.height;
+  try {
+    ctx.globalCompositeOperation = 'copy';
+    ctx.drawImage(source, 0, 0);
+    source.replaceWith(snapshot);
+  } catch (error) {
+    source.remove();
+    fail(rec, `could not preserve the last WebGL frame: ${error.message}`);
+    console.warn('[MG 3D] snapshot fallback:', rec.id, error);
+  }
+}
+
+function draw(rec, now, animate) {
+  const r = state.renderer;
+  if (state.owner !== rec) parkCanvas();
+  const mobile = coarse.matches;
+  const dpr = Math.min(mobile ? 1 : 1.25, DPR_CAPS[rec.quality]);
+  const pixels = (mobile ? 120000 : 300000) * PIXEL_SCALES[rec.quality];
+  const { width, height } = rec.box;
+  const scale = Math.min(dpr, devicePixelRatio || 1, W / width, H / height,
+    Math.sqrt(pixels / (width * height)));
+  const w = Math.max(2, Math.floor(width * scale));
+  const h = Math.max(2, Math.floor(height * scale));
+  if (r.domElement.width !== w || r.domElement.height !== h) {
+    r.setSize(w, h, false);
+    r.setScissor(0, 0, w, h);
+  }
+  const dt = rec.lastTick ? Math.min(0.2, (now - rec.lastTick) / 1000) : 0;
+  rec.lastTick = animate ? now : 0;
+  if (animate) {
     rec.time += dt;
     rec.rx += (rec.py * 0.12 - rec.rx) * 0.1;
     rec.ry += (rec.px * 0.19 - rec.ry) * 0.1;
@@ -792,178 +824,168 @@ function draw(rec, b, now, still) {
   rec.stage.rotation.x = rec.rx;
   rec.stage.rotation.y = rec.ry;
   const camera = rec.camera;
-  camera.aspect = w / h;
-  // Fit the full sculpture on both landscape and square hosts. Tune per scene during QA.
-  const halfV = T.MathUtils.degToRad(camera.fov / 2),
-    halfH = Math.atan(Math.tan(halfV) * camera.aspect);
-  const distance = (rec.radius / Math.sin(Math.min(halfV, halfH))) * 1.01;
-  const angle = rec.id === 'smart-meeting-room' ? 0.27 : 0.13;
-  camera.position.set(distance * angle, distance * (rec.id === 'smart-meeting-room' ? 0.42 : 0.18), distance);
-  camera.lookAt(0, 0, 0);
-  camera.updateProjectionMatrix();
-  rec.hemi.intensity = lightTheme() ? 0.8 : 0.55;
-  r.setViewport(0, 0, w, h);
-  r.setScissor(0, 0, w, h);
-  r.setClearColor(0x000000, 0);
+  if (camera.aspect !== w / h || !rec.framed) {
+    camera.aspect = w / h;
+    const halfV = T.MathUtils.degToRad(camera.fov / 2);
+    const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
+    const distance = (rec.radius / Math.sin(Math.min(halfV, halfH))) * 1.01;
+    const meetingRoom = rec.id === 'smart-meeting-room';
+    camera.position.set(distance * (meetingRoom ? 0.27 : 0.13), distance * (meetingRoom ? 0.42 : 0.18), distance);
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+    rec.framed = true;
+  }
+  rec.hemi.intensity = state.light ? 0.8 : 0.55;
   r.clear(true, true, true);
   r.render(rec.scene, camera);
-  // WebGL viewport uses lower-left origin; drawImage uses upper-left. Copy synchronously.
-  rec.ctx.globalCompositeOperation = 'copy';
-  rec.ctx.drawImage(r.domElement, 0, height - h, w, h, 0, 0, w, h);
+  if (r.getContext().isContextLost()) return false;
+  if (state.owner !== rec) {
+    rec.surface.replaceChildren(r.domElement);
+    state.owner = rec;
+  }
   rec.needsStill = false;
-  if (!rec.ready) show(rec);
+  if (!ready(rec)) {
+    setStatus(rec, 'ready');
+    if (state.debug) {
+      const { calls, triangles } = r.info.render;
+      setTimeout(() => {
+        const { visibility, opacity, display, zIndex } = getComputedStyle(rec.surface);
+        state.debug('frame', rec.id, { calls, triangles, width: w, height: h, visibility, opacity, display, zIndex });
+      }, 300);
+    }
+  }
+  return true;
 }
+
 const PROJECT_MARGIN = 120;
-const touchLayout = () => coarse.matches || compact.matches;
-function getFramePolicy() {
-  const touch = touchLayout();
-  return {
-    mode: touch ? 'viewport' : 'interactive',
-    fps: touch ? 24 : 30,
-    dpr: touch ? 1 : 1.25,
-    pixels: touch ? 120000 : 300000,
-    badFrames: 0,
-    goodFrames: 0,
-    downscaled: false,
-    degraded: false,
-  };
-}
-function chooseViewportWork(animate) {
-  let best;
-  let mostVisible = 0;
+function refreshViewport() {
+  if (state.scrolling || document.hidden) return;
   for (const rec of state.records) {
-    if (!rec.near || rec.failed) continue;
-    const box = visibleBox(rec);
-    if (!box) continue;
-    const visibleHeight = Math.min(box.bottom, innerHeight) - Math.max(box.top, 0);
-    if (visibleHeight > mostVisible || (visibleHeight === mostVisible && rec === state.viewportScene)) {
-      best = { rec, box, animate };
-      mostVisible = visibleHeight;
-    }
+    if (!rec.near && rec !== state.records[0]) continue;
+    const b = rec.host.getBoundingClientRect();
+    rec.box = b;
+    rec.visible = b.right > 0 && b.left < innerWidth
+      ? Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(b.top, 0))
+      : 0;
   }
-  if (state.viewportScene !== best?.rec) {
-    if (state.viewportScene) fallback(state.viewportScene);
-    state.viewportScene = best?.rec;
-  }
-  if (best && (animate || !best.rec.ready || best.rec.needsStill)) return best;
+  schedule();
 }
+
 function chooseWork() {
-  const { policy } = state;
-  const canAnimate = !paused();
-  if (policy.mode === 'viewport') return chooseViewportWork(canAnimate);
-  let heroWork, hoverWork, projectStill;
+  const hero = state.records[0];
+  if (!hero.failed && !ready(hero) && hero.box?.width > 2 && hero.box.height > 2) return hero;
+  let still, viewport, hovered;
   for (const rec of state.records) {
-    if (!rec.near || rec.failed) continue;
-    const needsStill = !rec.ready || rec.needsStill;
-    if (rec.id === 'hero') {
-      if (!canAnimate && !needsStill) continue;
-      const box = visibleBox(rec);
-      if (box) heroWork = { rec, box, animate: canAnimate };
-      continue;
-    }
-    if (policy.mode !== 'interactive') continue;
-    const animate = canAnimate && fine.matches && rec.hovered;
-    if (!animate && !needsStill) continue;
-    const box = visibleBox(rec, animate ? 0 : PROJECT_MARGIN);
-    if (!box) continue;
-    if (animate) hoverWork ??= { rec, box, animate: true };
-    else projectStill ??= { rec, box, animate: false };
+    if (!rec.near || rec.failed || !rec.box || rec.box.width <= 2 || rec.box.height <= 2) continue;
+    if ((!ready(rec) || rec.needsStill && rec.visible) && (!still || rec.visible > still.visible)) still = rec;
+    if (!rec.visible) continue;
+    if (rec.hovered && fine.matches) hovered ??= rec;
+    if (!viewport || rec.visible > viewport.visible ||
+        rec.visible === viewport.visible && rec === state.moving) viewport = rec;
   }
-  if (hoverWork) return hoverWork;
-  // After sustained smooth animation, allow one project still between Hero frames.
-  if (heroWork?.animate && heroWork.rec.ready && policy.goodFrames >= 45 && projectStill) return projectStill;
-  return heroWork || projectStill;
+  if (still || paused()) return still;
+  if (coarse.matches) return viewport;
+  return hovered || (hero.visible && !hero.failed ? hero : null);
 }
-function noteCost(policy, ms, slowRaf, animate) {
-  const slow = ms > 32 || slowRaf;
-  policy.badFrames = slow ? policy.badFrames + 1 : Math.max(0, policy.badFrames - 1);
-  policy.goodFrames = animate && !slow ? policy.goodFrames + 1 : 0;
-  if (policy.badFrames >= 5 && !policy.downscaled) {
-    policy.downscaled = true;
-    updateCaps();
-  }
-  if (policy.badFrames >= 10) {
-    policy.degraded = true;
-    policy.mode = policy.mode === 'interactive' ? 'hero-only' : 'fallback';
-    policy.badFrames = 0;
-    updateCaps();
-    for (const rec of state.records) if (rec.id !== 'hero') fallback(rec);
-  }
-}
-function updateCaps() {
-  const { policy } = state;
-  const constrained = policy.degraded || policy.downscaled;
-  policy.fps = policy.downscaled ? 18 : touchLayout() ? 24 : constrained ? 20 : 30;
-  policy.dpr = constrained ? 0.85 : touchLayout() ? 1 : 1.25;
-  policy.pixels = constrained || touchLayout() ? 120000 : 300000;
-}
+
 function schedule() {
-  if (!state.raf && state.renderer && !state.lost && !document.hidden && !reduced.matches) {
+  if (!state.raf && state.renderer && !state.lost && !state.scrolling && !document.hidden) {
     state.raf = requestAnimationFrame(frame);
   }
 }
 function invalidate() {
-  for (const rec of state.records) rec.needsStill = rec.ready;
+  for (const rec of state.records) rec.needsStill = ready(rec);
   schedule();
 }
 function setMoving(rec) {
   if (state.moving === rec) return;
   if (state.moving) state.moving.lastTick = 0;
   state.moving = rec;
-  state.lastRaf = 0;
+  state.submittedAt = 0;
   state.slowRaf = false;
-  state.policy.goodFrames = 0;
 }
-function frame(now) {
-  state.raf = 0;
-  if (state.lost || document.hidden || reduced.matches) return;
-  const work = chooseWork();
-  if (!work) {
-    setMoving(null);
-    state.last = 0;
+function noteCost(rec, cost, fpsLimits) {
+  const budget = 1000 / fpsLimits[rec.quality];
+  if (cost > Math.min(50, budget * 0.65) || state.slowRaf) {
+    rec.goodFrames = 0;
+    if (++rec.badFrames >= 8) {
+      rec.quality = Math.min(rec.quality + 1, fpsLimits.length - 1);
+      rec.badFrames = 0;
+    }
     return;
   }
-  const { rec, box, animate } = work;
-  const interval = 1000 / state.policy.fps;
-  if (animate) {
-    setMoving(rec);
-    // Sample consecutive RAF callbacks, excluding the intentional draw-rate cap.
-    if (state.lastRaf && now - state.lastRaf > Math.max(40, interval * 1.25)) state.slowRaf = true;
-    state.lastRaf = now;
+  rec.badFrames = Math.max(0, rec.badFrames - 1);
+  if (!rec.quality) return;
+  const fasterBudget = 1000 / fpsLimits[rec.quality - 1];
+  rec.goodFrames = cost < fasterBudget * 0.45 ? rec.goodFrames + 1 : 0;
+  if (rec.goodFrames >= 72) {
+    rec.quality--;
+    rec.goodFrames = rec.badFrames = 0;
   }
-  if (state.last && now - state.last < interval - (touchLayout() ? 0 : 1)) {
+}
+
+function frame(now) {
+  state.raf = 0;
+  if (state.lost || state.scrolling || document.hidden) return;
+  const rec = chooseWork();
+  if (!rec) {
+    setMoving(null);
+    return;
+  }
+  const fpsLimits = coarse.matches ? MOBILE_FPS : DESKTOP_FPS;
+  const interval = 1000 / fpsLimits[rec.quality];
+  const animate = ready(rec) && !rec.needsStill && !paused();
+  setMoving(animate ? rec : null);
+  if (animate && state.submittedAt) {
+    // Sample the callback immediately after a draw, excluding waits at the FPS cap.
+    state.slowRaf = now - state.submittedAt > interval + 18;
+    state.submittedAt = 0;
+  }
+  if (now - state.last < interval) {
     schedule();
     return;
   }
-  if (!animate) setMoving(null);
+  if (!ready(rec) && !rec.timeout) {
+    waitForFrame(rec);
+    schedule();
+    return;
+  }
   state.last = now;
+
   if (!state.env) {
     try {
-      M = materials();
-      shadow = shadowTexture();
+      if (!M) {
+        M = materials();
+        shadow = shadowTexture();
+        M.shadow = new T.MeshBasicMaterial({ map: shadow, transparent: true, depthWrite: false, opacity: 0.36 });
+      }
       state.env = environment(state.renderer);
-    } catch (err) {
-      dispose();
-      console.warn('[MG 3D] studio fallback:', err);
-      return;
+      for (const record of state.records) if (record.scene) record.scene.environment = state.env.texture;
+    } catch (error) {
+      dispose(`could not generate studio reflections: ${error.message}`);
+      console.warn('[MG 3D] studio fallback:', error);
     }
+    // Give the browser a paint opportunity after generating the reflection map.
+    schedule();
+    return;
   }
   try {
+    if (!rec.scene) build(rec);
     const start = performance.now();
-    draw(rec, box, now, !animate);
-    noteCost(state.policy, performance.now() - start, state.slowRaf, animate);
-    state.slowRaf = false;
-    if (state.policy.mode === 'fallback') {
-      dispose();
-      return;
+    if (!draw(rec, now, animate)) return;
+    // First-frame shader compilation is excluded from sustained frame cost.
+    if (animate) {
+      noteCost(rec, performance.now() - start, fpsLimits);
+      state.submittedAt = now;
     }
-  } catch (err) {
-    rec.failed = true;
-    fallback(rec);
-    console.warn('[MG 3D] scene fallback:', rec.id, err);
+    state.slowRaf = false;
+  } catch (error) {
+    fail(rec, `scene initialization or render failed: ${error.message}`);
+    console.warn('[MG 3D] scene fallback:', rec.id, error);
   }
   schedule();
 }
+
 function listen(target, type, fn, opts) {
   target.addEventListener(type, fn, opts);
   state.teardown.push(() => target.removeEventListener(type, fn, opts));
@@ -972,21 +994,18 @@ function stop() {
   if (state.raf) cancelAnimationFrame(state.raf);
   state.raf = 0;
   state.last = 0;
-  if (state.policy) setMoving(null);
-  state.records.forEach((r) => {
-    r.lastTick = 0;
-    r.px = r.py = 0;
-  });
+  setMoving(null);
 }
-function dispose() {
+function dispose(reason) {
   stop();
+  clearTimeout(state.scrollTimer);
   state.teardown.splice(0).forEach((fn) => fn());
   const geometries = new Set(geoCache.values()),
     mats = new Set(Object.values(M || {})),
     textures = new Set(shadow ? [shadow] : []);
   for (const r of state.records) {
-    fallback(r);
-    r.canvas.remove();
+    setStatus(r, 'fallback', reason);
+    r.surface.remove();
     r.scene?.traverse((o) => {
       if (o.geometry) geometries.add(o.geometry);
       if (o.material) {
@@ -1007,7 +1026,7 @@ function dispose() {
   state.renderer?.forceContextLoss();
   state.renderer = null;
   state.records = [];
-  state.viewportScene = null;
+  state.owner = null;
   M = shadow = null;
 }
 function init(source, context) {
@@ -1016,16 +1035,17 @@ function init(source, context) {
     context,
     alpha: true,
     antialias: true,
-    powerPreference: 'default',
+    preserveDrawingBuffer: true,
   });
   state.renderer = renderer;
-  state.policy = getFramePolicy();
+  state.light = lightTheme();
   renderer.setPixelRatio(1);
-  renderer.setSize(W, H, false);
+  renderer.setSize(1, 1, false);
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
   renderer.autoClear = false;
+  renderer.setClearColor(0x000000, 0);
   renderer.setScissorTest(true);
   renderer.debug.onShaderError = (gl, program, vertex, fragment) => {
     throw new Error(
@@ -1035,45 +1055,42 @@ function init(source, context) {
         'Shader compilation failed',
     );
   };
-  state.records = HOSTS.map(createRecord).filter(Boolean);
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        const rec = state.records.find((r) => r.host === entry.target);
-        if (!rec) continue;
-        rec.near = entry.isIntersecting;
-        if (!rec.near) {
-          rec.needsStill ||= rec.hovered && rec.ready && rec.id !== 'hero';
-          rec.hovered = false;
-          rec.lastTick = 0;
-          rec.px = rec.py = 0;
-        }
+  state.records = HOSTS.map(createRecord);
+  const records = new Map(state.records.map((rec) => [rec.host, rec]));
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const rec = records.get(entry.target);
+      rec.near = entry.isIntersecting;
+      if (!rec.near) {
+        rec.needsStill ||= rec.hovered && ready(rec) && rec.id !== 'hero';
+        rec.hovered = false;
+        rec.visible = 0;
+        rec.px = rec.py = 0;
+        if (rec.id !== 'hero' && rec.host.dataset.mg3dState === 'loading') setStatus(rec, 'idle');
       }
-      schedule();
-    },
-    { rootMargin: `${PROJECT_MARGIN}px 0px` },
-  );
+    }
+    refreshViewport();
+  }, { rootMargin: `${PROJECT_MARGIN}px 0px` });
   state.records.forEach((r) => io.observe(r.host));
   state.teardown.push(() => io.disconnect());
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        const rec = state.records.find((r) => r.host === entry.target);
-        if (rec?.ready) rec.needsStill = true;
+        const rec = records.get(entry.target);
+        if (ready(rec)) rec.needsStill = true;
       }
-      schedule();
+      refreshViewport();
     });
     state.records.forEach((r) => ro.observe(r.host));
     state.teardown.push(() => ro.disconnect());
   }
-  let wasLight = lightTheme();
   let wasPaused = paused();
   const mo = new MutationObserver(() => {
     const light = lightTheme();
     const pause = paused();
-    if (light === wasLight && pause === wasPaused) return;
+    if (light === state.light && pause === wasPaused) return;
     if (pause !== wasPaused) stop();
-    wasLight = light;
+    state.light = light;
     wasPaused = pause;
     invalidate();
   });
@@ -1082,70 +1099,64 @@ function init(source, context) {
   state.teardown.push(() => mo.disconnect());
   listen(reduced, 'change', () => {
     stop();
-    if (reduced.matches) state.records.forEach(fallback);
-    else invalidate();
+    invalidate();
   });
   const updateLayout = () => {
-    const previousMode = state.policy.mode;
-    state.policy.mode = state.policy.degraded ? 'hero-only' : touchLayout() ? 'viewport' : 'interactive';
-    updateCaps();
     stop();
-    if (previousMode !== state.policy.mode) state.viewportScene = null;
     for (const rec of state.records) {
       rec.hovered = false;
-      if (rec.id !== 'hero' && state.policy.mode === 'hero-only') fallback(rec);
-      if (previousMode !== 'viewport' && state.policy.mode === 'viewport') fallback(rec);
+      rec.px = rec.py = 0;
     }
     invalidate();
   };
-  listen(compact, 'change', updateLayout);
   listen(coarse, 'change', updateLayout);
   listen(fine, 'change', updateLayout);
-  // The near-viewport observer preloads stills. Scroll wakes the Hero at the actual viewport edge.
-  listen(window, 'scroll', schedule, { passive: true });
+  listen(window, 'resize', refreshViewport, { passive: true });
+  listen(window, 'scroll', () => {
+    if (!state.scrolling) stop();
+    state.scrolling = true;
+    clearTimeout(state.scrollTimer);
+    state.scrollTimer = setTimeout(() => {
+      state.scrolling = false;
+      refreshViewport();
+    }, 200);
+  }, { passive: true });
   listen(document, 'visibilitychange', () => {
     if (document.hidden) stop();
-    else schedule();
+    else refreshViewport();
   });
   listen(source, 'webglcontextlost', (e) => {
     e.preventDefault();
     state.lost = true;
     stop();
-    state.records.forEach(fallback);
+    for (const rec of state.records) setStatus(rec, 'fallback', 'WebGL context lost');
   });
-  // Three.js restores the renderer on the same context. Regenerate the GPU-only reflection map.
+  // Three.js restores the context. Rebuild GPU-only reflections in the next render slot.
   listen(source, 'webglcontextrestored', () => {
-    try {
-      if (state.env) {
-        const restored = environment(renderer);
-        state.env.dispose();
-        state.env = restored;
-        for (const rec of state.records) if (rec.scene) rec.scene.environment = restored.texture;
-      }
-      renderer.setScissorTest(true);
-      state.lost = false;
-      invalidate();
-    } catch (err) {
-      dispose();
-      console.warn('[MG 3D] restoration fallback', err);
-    }
+    state.env?.dispose();
+    state.env = null;
+    renderer.setScissor(0, 0, source.width, source.height);
+    renderer.setScissorTest(true);
+    renderer.setClearColor(0x000000, 0);
+    renderer.autoClear = false;
+    state.lost = false;
+    refreshViewport();
   });
   listen(window, 'pagehide', (e) => {
     if (e.persisted) stop();
     else dispose();
   });
-  listen(window, 'pageshow', invalidate);
-  invalidate();
+  listen(window, 'pageshow', refreshViewport);
+  waitForFrame(state.records[0]);
+  refreshViewport();
 }
-export function start(source, context) {
-  if (!HOSTS.length) {
-    context.getExtension('WEBGL_lose_context')?.loseContext();
-    return;
-  }
+export function start(source, context, debug) {
+  state.debug = debug;
   try {
     init(source, context);
   } catch (err) {
     if (state.renderer) dispose();
+    else context.getExtension('WEBGL_lose_context')?.loseContext();
     throw err;
   }
 }

@@ -23,6 +23,16 @@
   <meta name="twitter:image:alt" content="Maryam Ghanem, Full-Stack Developer — branded purple 3D artwork">
 
   <script>
+    document.documentElement.dataset.mg3d = 'enabled';
+    // Fail open if the bootstrap module never runs.
+    window.mg3dStartup = setTimeout(() => {
+      delete document.documentElement.dataset.mg3d;
+      if (new URLSearchParams(location.search).has('mg3d-debug')) {
+        for (const host of document.querySelectorAll('[data-mg-3d]')) {
+          console.warn('[MG 3D]', host.dataset.mg3d, 'fallback', 'bootstrap module did not run within 8 s');
+        }
+      }
+    }, 8000);
     document.documentElement.classList.add('js');
     try {
       const savedTheme = localStorage.getItem('mg-theme');
@@ -39,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/mg-mark.png">
-  <link rel="stylesheet" href="css/style.css?v=20261203-2">
+  <link rel="stylesheet" href="css/style.css?v=20261204-1">
 </head>
 
 <body>
@@ -114,7 +124,7 @@
         </div>
         <div class="mg-hero-art mg-scene" data-mg-hero-art data-mg-3d="hero" aria-hidden="true">
           <div class="mg-hero-art-inner mg-scene-layer" data-mg-hero-inner>
-            <img class="mg-orbit-image mg-edge-feather" src="assets/hero/mg-orbit.webp" alt="" width="782" height="941" loading="eager" fetchpriority="high" decoding="async">
+            <img class="mg-orbit-image mg-edge-feather" src="assets/hero/mg-orbit.webp" alt="" width="782" height="941" loading="lazy" fetchpriority="low" decoding="async">
           </div>
         </div>
       </div>
@@ -571,45 +581,71 @@
 
   <script src="js/main.js?v=20261203-1" defer></script>
   <script type="module">
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const startMG = () => {
-      if (motion.matches) {
-        motion.addEventListener('change', deferMG, { once: true });
-        return;
+    const root = document.documentElement;
+    const hosts = document.querySelectorAll('[data-mg-3d]');
+    const hero = document.querySelector('[data-mg-3d="hero"]');
+    const debug = new URLSearchParams(location.search).has('mg3d-debug')
+      ? (event, scene, detail) => console[event === 'fallback' ? 'warn' : 'info']('[MG 3D]', scene, event, detail)
+      : null;
+    const fallback = (reason) => {
+      for (const host of hosts) {
+        if (host.dataset.mg3dState === 'fallback') continue;
+        host.dataset.mg3dState = 'fallback';
+        debug?.('fallback', host.dataset.mg3d, reason);
       }
-      if (!('IntersectionObserver' in window)) return;
-      // Use the renderer's own context so software-only devices can skip loading Three.js.
-      const canvas = document.createElement('canvas');
-      const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'default' });
-      if (!context) return;
-      const release = () => context.getExtension('WEBGL_lose_context')?.loseContext();
-      let name = '';
+    };
+    for (const host of hosts) host.dataset.mg3dState = 'idle';
+    clearTimeout(window.mg3dStartup);
+    if (!root.dataset.mg3d) fallback('bootstrap module did not run within 8 s');
+    let phase = 'waiting for initial paint and idle callback';
+    const timeout = setTimeout(() => fallback(`startup exceeded 8 s while ${phase}`), 8000);
+    async function startMG() {
+      if (hero.dataset.mg3dState === 'fallback') return;
+      hero.dataset.mg3dState = 'loading';
       try {
-        const info = context.getExtension('WEBGL_debug_renderer_info');
-        if (info) name = String(context.getParameter(info.UNMASKED_RENDERER_WEBGL));
-      } catch (_) { /* Unknown renderers are evaluated by frame cost. */ }
-      if (/swiftshader|llvmpipe|softpipe|software|warp|basic render driver/i.test(name)) {
-        release();
-        return;
-      }
-      import('./js/mg-real-3d.js').then(({ start }) => {
-        if (motion.matches) {
-          release();
-          motion.addEventListener('change', deferMG, { once: true });
-        } else {
-          start(canvas, context);
+        if (location.protocol === 'file:') {
+          console.warn('[MG 3D] Open the portfolio over HTTP to load the Three.js modules.');
+          return fallback('file:// origin blocks module imports');
         }
-      }).catch(e => {
-        release();
-        console.warn('[MG 3D] fallback:', e);
-      });
-    };
-    const deferMG = () => {
-      if ('requestIdleCallback' in window) requestIdleCallback(startMG, { timeout: 1800 });
-      else setTimeout(startMG, 250);
-    };
-    if (document.readyState === 'complete') deferMG();
-    else window.addEventListener('load', deferMG, { once: true });
+        if (!('IntersectionObserver' in window)) return fallback('IntersectionObserver is unavailable');
+        phase = 'creating a WebGL2 context';
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('webgl2', {
+          alpha: true,
+          antialias: true,
+          // The visible canvas is copied only when it moves to another scene.
+          preserveDrawingBuffer: true,
+        });
+        if (!context) return fallback('the browser did not provide a WebGL2 context');
+        if (debug) {
+          const rendererInfo = context.getExtension('WEBGL_debug_renderer_info');
+          let savedPause;
+          try { savedPause = localStorage.getItem('mg-motion-paused-v4'); } catch { savedPause = 'unavailable'; }
+          debug('WebGL2 available', 'shared renderer', {
+            renderer: rendererInfo ? context.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL) : 'undisclosed',
+            savedPause,
+            reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+          });
+        }
+        phase = 'importing Three.js and the scene module';
+        const { start } = await import('./js/mg-real-3d.js?v=20261204-4');
+        if (hero.dataset.mg3dState === 'fallback') {
+          context.getExtension('WEBGL_lose_context')?.loseContext();
+          return;
+        }
+        phase = 'initializing the shared renderer';
+        start(canvas, context, debug);
+      } catch (error) {
+        fallback(`${phase}: ${error.message}`);
+        console.warn(`[MG 3D] startup fallback while ${phase}:`, error);
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+    requestAnimationFrame(() => {
+      if ('requestIdleCallback' in window) requestIdleCallback(startMG, { timeout: 1000 });
+      else requestAnimationFrame(startMG);
+    });
   </script>
 </body>
 </html>

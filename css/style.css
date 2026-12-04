@@ -2214,33 +2214,33 @@ html.mg-motion-paused .mg-type-cursor { opacity: 0; }
   background: transparent;
   border: 0;
   opacity: 0;
-  transition: opacity 200ms ease;
+  transition: opacity 250ms ease;
+  filter: drop-shadow(0 8px 17px rgba(91,42,101,.10));
 }
-[data-mg-3d].mg-3d-ready > .mg-3d-surface { opacity: 1; }
-/* Hide fallback only after a successful rendered frame; retain geometry. */
-[data-mg-3d].mg-3d-ready .mg-scene-layer,
-[data-mg-3d].mg-3d-ready .mg-hero-art-inner,
-[data-mg-3d].mg-3d-ready > img {
+.mg-3d-surface > canvas { display: block; width: 100%; height: 100%; }
+[data-mg3d-state="ready"] > .mg-3d-surface { opacity: 1; }
+/* Keep the original art in flow, including on browsers without JavaScript. */
+html[data-mg3d] [data-mg-3d]:not([data-mg3d-state="fallback"]) > .mg-scene-layer {
   visibility: hidden;
   animation: none !important;
   transform: none !important;
   transition: none !important;
 }
+html[data-mg3d] [data-mg-3d]:not([data-mg3d-state="fallback"]) > .mg-scene-layer img {
+  animation: none !important;
+}
+[data-mg3d-state="fallback"] > .mg-3d-surface { visibility: hidden; }
 /* The scene's own lighting replaces the old baked-image stage. */
-html [data-mg-3d].mg-3d-ready {
+html [data-mg3d-state="ready"] {
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
   transform: none !important;
 }
-html [data-mg-3d].mg-3d-ready::before,
-html [data-mg-3d].mg-3d-ready::after {
+html [data-mg3d-state="ready"]::before,
+html [data-mg3d-state="ready"]::after {
   animation: none !important;
   opacity: 0 !important;
-}
-/* Preserve a subtle glow from the section, not a rectangle around the canvas. */
-[data-mg-3d].mg-3d-ready > .mg-3d-surface {
-  filter: drop-shadow(0 8px 17px rgba(91,42,101,.10));
 }
 @media (prefers-reduced-motion: reduce) {
   [data-mg-3d] > .mg-3d-surface { transition: none; }
