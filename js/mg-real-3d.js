@@ -684,8 +684,10 @@ function shadowMaterial() {
        float edgeX = min(gl_FragCoord.x, shadowViewport.x - gl_FragCoord.x);
        float edgeY = min(gl_FragCoord.y, shadowViewport.y - gl_FragCoord.y);
        float edge = min(edgeX, edgeY);
-       float feather = min(shadowViewport.x, shadowViewport.y) * 0.16;
-       diffuseColor.a *= smoothstep(0.0, feather, edge);`,
+       float edgeScale = min(shadowViewport.x, shadowViewport.y);
+       float featherStart = edgeScale * 0.035;
+       float feather = edgeScale * 0.16;
+       diffuseColor.a *= smoothstep(featherStart, featherStart + feather, edge);`,
     );
   };
   return material;
@@ -718,31 +720,31 @@ function build(rec) {
   );
   sh.rotation.x = -Math.PI / 2;
   const animate = builders[rec.id](model);
+  const animatedBounds = new T.Box3().makeEmpty();
+  for (let time = 0; time <= 64; time += 0.5) {
+    animate(time);
+    model.updateMatrixWorld(true);
+    animatedBounds.union(new T.Box3().setFromObject(model));
+  }
   animate(0);
   model.updateMatrixWorld(true);
-  const bounds = new T.Box3().setFromObject(model);
-  const center = bounds.getCenter(new T.Vector3());
-  const size = bounds.getSize(new T.Vector3());
-  // Center model vertically; include generous movement margin. Camera angles remain intentional.
+  const center = animatedBounds.getCenter(new T.Vector3());
+  const size = animatedBounds.getSize(new T.Vector3());
   model.position.sub(center);
-  sh.position.y = -size.y / 2 - 0.09;
+  sh.position.y = animatedBounds.min.y - center.y - 0.09;
+  const fitPadding = new T.Vector3(
+    Math.max(size.x * 0.025, 0.04),
+    Math.max(size.y * 0.025, 0.04),
+    Math.max(size.z * 0.025, 0.04),
+  );
+  animatedBounds.expandByVector(fitPadding);
+  rec.fitBounds = animatedBounds.translate(center.clone().negate());
   const camera = new T.PerspectiveCamera(34, 1, 0.1, 80);
-  // Slightly tighter framing for project scenes; retain a small motion-safe margin.
-  const framing = {
-    rikaz: 0.55,
-    plansi: 0.55,
-    schedora: 0.55,
-    'arabic-nlp': 0.55,
-    'smart-meeting-room': 0.52,
-    predictai: 0.55,
-    lead: 0.58,
-  };
   rec.scene = scene;
   rec.stage = stage;
   rec.camera = camera;
   rec.animate = animate;
   rec.hemi = hemi;
-  rec.radius = Math.max(size.x, size.y, size.z) * (framing[rec.id] ?? 0.61);
   rec.time = 0;
   rec.lastTick = 0;
 }
@@ -872,9 +874,34 @@ function draw(rec, now, animate) {
     camera.aspect = w / h;
     const halfV = T.MathUtils.degToRad(camera.fov / 2);
     const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
-    const distance = (rec.radius / Math.sin(Math.min(halfV, halfH))) * 1.01;
     const meetingRoom = rec.id === 'smart-meeting-room';
-    camera.position.set(distance * (meetingRoom ? 0.27 : 0.13), distance * (meetingRoom ? 0.42 : 0.18), distance);
+    const viewDirection = new T.Vector3(meetingRoom ? 0.27 : 0.13, meetingRoom ? 0.42 : 0.18, 1).normalize();
+    const viewRight = new T.Vector3(0, 1, 0).cross(viewDirection).normalize();
+    const viewUp = viewDirection.clone().cross(viewRight).normalize();
+    const tiltX = [-0.12, -0.09, -0.06, -0.03, 0, 0.03, 0.06, 0.09, 0.12];
+    const tiltY = [-0.19, -0.152, -0.114, -0.076, -0.038, 0, 0.038, 0.076, 0.114, 0.152, 0.19];
+    const corners = [];
+    for (const x of [rec.fitBounds.min.x, rec.fitBounds.max.x]) {
+      for (const y of [rec.fitBounds.min.y, rec.fitBounds.max.y]) {
+        for (const z of [rec.fitBounds.min.z, rec.fitBounds.max.z]) corners.push(new T.Vector3(x, y, z));
+      }
+    }
+    let requiredDistance = 0;
+    for (const rx of tiltX) {
+      for (const ry of tiltY) {
+        const tilt = new T.Euler(rx, ry, 0);
+        for (const corner of corners) {
+          const point = corner.clone().applyEuler(tilt);
+          const depth = point.dot(viewDirection);
+          requiredDistance = Math.max(
+            requiredDistance,
+            depth + Math.abs(point.dot(viewRight)) / Math.tan(halfH),
+            depth + Math.abs(point.dot(viewUp)) / Math.tan(halfV),
+          );
+        }
+      }
+    }
+    camera.position.copy(viewDirection).multiplyScalar(requiredDistance * 1.08);
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
     rec.framed = true;
