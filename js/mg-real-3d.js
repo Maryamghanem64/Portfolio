@@ -658,15 +658,17 @@ function environment(renderer) {
   return env;
 }
 function shadowTexture() {
+  const size = 256;
+  const center = size / 2;
   const cv = document.createElement('canvas');
-  cv.width = cv.height = 128;
+  cv.width = cv.height = size;
   const c = cv.getContext('2d');
-  const g = c.createRadialGradient(64, 64, 4, 64, 64, 63);
+  const g = c.createRadialGradient(center, center, 8, center, center, center - 4);
   g.addColorStop(0, 'rgba(46,19,65,.45)');
   g.addColorStop(0.55, 'rgba(46,19,65,.17)');
   g.addColorStop(1, 'rgba(46,19,65,0)');
   c.fillStyle = g;
-  c.fillRect(0, 0, 128, 128);
+  c.fillRect(0, 0, size, size);
   return new T.CanvasTexture(cv);
 }
 let shadow;
@@ -678,9 +680,12 @@ function shadowMaterial() {
     shader.fragmentShader = `uniform vec2 shadowViewport;\n${shader.fragmentShader}`.replace(
       '#include <color_fragment>',
       `#include <color_fragment>
-       // The perspective camera can project the radial shadow past the frame.
-       float edge = min(gl_FragCoord.y, min(gl_FragCoord.x, shadowViewport.x - gl_FragCoord.x));
-       diffuseColor.a *= smoothstep(1.0, shadowViewport.y * 0.14, edge);`,
+       // Feather every viewport edge because the perspective camera can crop the shadow quad.
+       float edgeX = min(gl_FragCoord.x, shadowViewport.x - gl_FragCoord.x);
+       float edgeY = min(gl_FragCoord.y, shadowViewport.y - gl_FragCoord.y);
+       float edge = min(edgeX, edgeY);
+       float feather = min(shadowViewport.x, shadowViewport.y) * 0.16;
+       diffuseColor.a *= smoothstep(0.0, feather, edge);`,
     );
   };
   return material;
